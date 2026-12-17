@@ -16,6 +16,17 @@ export interface Cafe {
   longitude: number;
   /** 提供元サイトの店舗ページURL（送客先） */
   externalUrl: string;
+  /** 予算の表示文字列（例: 1000円）。不明な場合は空文字 */
+  budgetLabel: string;
+  /** 属性バッジ表示用。不明な場合は null */
+  attributes: {
+    wifi: boolean | null;
+    privateRoom: boolean | null;
+    nonSmoking: boolean | null;
+    parking: boolean | null;
+    petAllowed: boolean | null;
+    cardAccepted: boolean | null;
+  };
   /** 詳細ページの項目表。ラベルも含めて provider 側で組み立てる */
   details: Array<{ label: string; value: string }>;
 }

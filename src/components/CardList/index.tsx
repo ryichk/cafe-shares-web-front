@@ -4,18 +4,9 @@ import { Card } from './Card';
 import type { CardListProps } from './CardList';
 
 export const CardList: React.FC<CardListProps> = ({ cafes }) => (
-  <>
+  <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'>
     {cafes.map((cafe) => (
-      <div className='m-auto my-4 lg:m-4' key={cafe.id}>
-        <Card
-          genre={cafe.genreLabel}
-          area={cafe.areaLabel}
-          id={cafe.id}
-          imageURL={cafe.imageUrl}
-          name={cafe.name}
-          catchCopy={cafe.catchCopy}
-        />
-      </div>
+      <Card key={cafe.id} cafe={cafe} />
     ))}
-  </>
+  </div>
 );

@@ -71,9 +71,9 @@ export const SearchForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   };
 
   return (
-    <div className='modal-box flex flex-col justify-center max-w-lg h-full sm:h-3/4 w-full bg-white overflow-y-scroll dark:bg-gray-700'>
+    <div className='modal-box flex flex-col justify-center max-w-lg h-full sm:h-3/4 w-full bg-surface text-ink overflow-y-scroll'>
       <div className='max-w-sm w-full m-auto'>
-        <div className='flex justify-between dark:text-gray-300'>
+        <div className='flex justify-between text-ink'>
           <h2 className='text-2xl font-semibold'>検索条件</h2>
           <div className='modal-action mt-0'>
             <button type='button' onClick={onClose} aria-label='閉じる'>
@@ -81,7 +81,7 @@ export const SearchForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
             </button>
           </div>
         </div>
-        <div className='flex flex-col my-4 dark:text-gray-300'>
+        <div className='flex flex-col my-4 text-ink'>
           <div className='m-3'>
             <FilteringSelect
               label='都道府県'

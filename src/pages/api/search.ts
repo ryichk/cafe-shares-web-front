@@ -10,6 +10,7 @@ import { parseSearchParams } from '../../lib/cafes/search-params';
 const handler = async (req: NextApiRequest, res: NextApiResponse): Promise<void> => {
   const params = parseSearchParams(req.query);
   const result = await searchCafes(params);
+  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
   res.status(200).json(result);
 };
 

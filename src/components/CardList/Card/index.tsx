@@ -2,27 +2,78 @@ import Link from 'next/link';
 import React from 'react';
 
 import { LocationIcon } from '../../../icons';
-import type { CardProps } from './Card';
+import type { Cafe } from '../../../lib/cafes/types';
+import { ATTRIBUTE_LABELS, AttributeIcon, type AttributeKey } from '../../AttributeIcon';
+import { CafePhoto } from '../../CafePhoto';
 
-export const Card: React.FC<CardProps> = ({ genre, area, id, imageURL, name, catchCopy }) => (
+const BADGE_KEYS: Array<AttributeKey> = [
+  'wifi',
+  'privateRoom',
+  'nonSmoking',
+  'parking',
+  'petAllowed',
+  'cardAccepted',
+];
+
+export const AttributeBadges: React.FC<{ cafe: Cafe; size?: 'sm' | 'md' }> = ({
+  cafe,
+  size = 'sm',
+}) => {
+  const active = BADGE_KEYS.filter((key) => cafe.attributes[key]);
+  if (active.length === 0) return null;
+  return (
+    <ul className='flex flex-wrap gap-1.5' aria-label='属性'>
+      {active.map((key) => (
+        <li
+          key={key}
+          className={`inline-flex items-center gap-1 rounded-full bg-brand-soft font-medium text-brand-strong ${
+            size === 'md' ? 'px-3 py-1 text-sm' : 'px-2.5 py-0.5 text-xs'
+          }`}
+        >
+          <AttributeIcon attribute={key} classes={size === 'md' ? 'h-4 w-4' : 'h-3.5 w-3.5'} />
+          {ATTRIBUTE_LABELS[key]}
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+export const Card: React.FC<{ cafe: Cafe }> = ({ cafe }) => (
   <Link
-    href={`/cafe/${id}`}
-    className='card bg-white max-w-xs shadow-md w-screen min-h-full dark:bg-gray-700 cursor-pointer transition ease-in-out hover:scale-105'
+    href={`/cafe/${cafe.id}`}
+    className='group block overflow-hidden rounded-card border border-line bg-surface shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-brand hover:shadow-lg active:translate-y-0'
   >
-    <div
-      className='h-52'
-      style={{
-        background: `no-repeat center / cover url(${imageURL})`,
-      }}
-    />
-    <div className='max-w-md card-body p-4 lg:p-3'>
-      <h2 className='card-title dark:text-gray-300'>{name}</h2>
-      <p className='text-sm dark:text-gray-300'>{catchCopy}</p>
-      <p className='text-xs mt-4 text-gray-500 dark:text-gray-400'>{genre}</p>
-      <div className='mt-2'>
-        <LocationIcon classes='inline h-4 w-4 mr-1 text-gray-500 dark:text-gray-400' />
-        <p className='inline-block my-0 text-xs text-gray-500 dark:text-gray-400'>{area}</p>
-      </div>
+    <CafePhoto imageUrl={cafe.imageUrl} name={cafe.name} className='aspect-[16/10]'>
+      <div
+        className='pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 to-transparent'
+        aria-hidden='true'
+      />
+      {cafe.genreLabel ? (
+        <span className='absolute bottom-3 left-3 rounded-full bg-black/55 px-2.5 py-0.5 text-xs font-medium text-white backdrop-blur-sm'>
+          {cafe.genreLabel}
+        </span>
+      ) : null}
+      {cafe.budgetLabel ? (
+        <span className='absolute bottom-3 right-3 rounded-full bg-surface/90 px-2.5 py-0.5 text-xs font-bold text-brand-strong backdrop-blur-sm'>
+          予算 {cafe.budgetLabel}
+        </span>
+      ) : null}
+    </CafePhoto>
+    <div className='space-y-2.5 p-4 sm:p-5'>
+      <h2 className='text-lg font-bold leading-snug text-ink group-hover:text-brand-strong'>
+        {cafe.name}
+      </h2>
+      {cafe.catchCopy ? (
+        <p className='line-clamp-2 text-sm leading-relaxed text-muted'>{cafe.catchCopy}</p>
+      ) : null}
+      <AttributeBadges cafe={cafe} />
+      <p className='flex items-center gap-1 border-t border-line pt-2.5 text-xs text-muted'>
+        <LocationIcon classes='h-4 w-4 shrink-0 text-brand-strong' />
+        <span>
+          {cafe.areaLabel}
+          {cafe.stationName ? `・${cafe.stationName}駅` : ''}
+        </span>
+      </p>
     </div>
   </Link>
 );

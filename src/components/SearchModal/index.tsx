@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 
-import { SearchConditionSettingToggle } from './SearchConditionSettingToggle';
 import { SearchForm } from './SearchForm';
 
 export const SearchModal: React.FC = () => {
@@ -9,12 +8,12 @@ export const SearchModal: React.FC = () => {
     <>
       <button
         type='button'
-        className='w-full sm:w-auto'
+        className='btn btn-sm gap-1.5 rounded-full border-dashed border-brand bg-surface text-brand-strong hover:bg-brand-soft'
         onClick={() => dialogRef.current?.showModal()}
       >
-        <SearchConditionSettingToggle />
+        詳細条件
       </button>
-      <dialog ref={dialogRef} className='modal'>
+      <dialog ref={dialogRef} className='modal modal-bottom sm:modal-middle'>
         <SearchForm onClose={() => dialogRef.current?.close()} />
         <form method='dialog' className='modal-backdrop'>
           <button type='submit'>閉じる</button>

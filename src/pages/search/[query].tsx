@@ -4,6 +4,7 @@ import { ScrollToTop } from '../../components';
 import { searchCafes } from '../../lib/cafes';
 import type { CafeSearchParams, CafeSearchResult } from '../../lib/cafes/types';
 import { parseSearchParams, serializeSearchParams } from '../../lib/cafes/search-params';
+import { SearchControls } from '../../components/SearchControls';
 import { Header, Footer, SearchResultContainer } from '../../layouts';
 
 interface SearchResultProps {
@@ -13,9 +14,10 @@ interface SearchResultProps {
 
 const SearchResult: NextPage<SearchResultProps> = ({ result, searchParams }) => (
   <>
-    <div className='dark:bg-dark dark:text-gray-300'>
+    <div>
       <Header />
-      <div className='pt-32'>
+      <SearchControls searchParams={searchParams} />
+      <div>
         <SearchResultContainer
           key={serializeSearchParams(searchParams)}
           initialResult={result}
@@ -31,6 +33,7 @@ const SearchResult: NextPage<SearchResultProps> = ({ result, searchParams }) => 
 );
 
 export const getServerSideProps: GetServerSideProps<SearchResultProps> = async (context) => {
+  context.res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
   const query = typeof context.query.query === 'string' ? context.query.query : '';
   const searchParams = parseSearchParams(query);
   const result = await searchCafes(searchParams);

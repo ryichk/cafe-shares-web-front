@@ -3,5 +3,7 @@ Allow: /
 Disallow: /api/
 Disallow: /auth/
 Disallow: /posts
+# 検索条件の組み合わせによる無限巡回を防ぐ（検索結果ページはインデックス対象にしない）
+Disallow: /search/
 
 Sitemap: https://cafe-shares.com/sitemap.xml

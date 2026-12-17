@@ -2,6 +2,58 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Cafe Shares デザイントークン
+ * ブランド色: セージグリーン #81B29A / クリーム #F4F1DE / テラコッタ #E07A5F
+ * 文字・ボタンには濃いグリーン #2F5D46（白文字とのコントラスト比 7.57:1）を使う。
+ * セージグリーン単体に白文字は 2.40:1 で不足するため、装飾・大きな面に限る。
+ */
+:root {
+  --brand: #81b29a;
+  --brand-strong: #2f5d46;
+  --brand-soft: #e3ede6;
+  --cream: #f4f1de;
+  --terracotta: #e07a5f;
+  --terracotta-strong: #b44a2e;
+  --surface: #fffdf7;
+  --surface-muted: #f4f1de;
+  --ink: #24312a;
+  --muted: #5b6b60;
+  --line: #ddd8c4;
+  --on-brand: #ffffff;
+}
+
+.dark {
+  --brand: #81b29a;
+  --brand-strong: #a8c3b2;
+  --brand-soft: #22352a;
+  --cream: #1b2a21;
+  --terracotta: #e07a5f;
+  --terracotta-strong: #f0a58f;
+  --surface: #14201a;
+  --surface-muted: #1b2a21;
+  --ink: #e8efea;
+  --muted: #a8c3b2;
+  --line: #2c4034;
+  --on-brand: #14201a;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-cream: var(--cream);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-strong: var(--terracotta-strong);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-on-brand: var(--on-brand);
+  --radius-card: 1rem;
+}
+
 @plugin "daisyui" {
   themes: cafe --default;
 }
@@ -11,15 +63,15 @@
   default: true;
   prefersdark: false;
   color-scheme: light;
-  --color-base-100: #fafaf9;
-  --color-base-200: #f9fafb;
-  --color-base-300: #d1d5db;
-  --color-base-content: #3d405b;
-  --color-primary: #81b29a;
+  --color-base-100: #fffdf7;
+  --color-base-200: #f4f1de;
+  --color-base-300: #ddd8c4;
+  --color-base-content: #24312a;
+  --color-primary: #2f5d46;
   --color-primary-content: #ffffff;
   --color-secondary: #f2cc8f;
-  --color-secondary-content: #ffffff;
-  --color-accent: #e07a5f;
+  --color-secondary-content: #24312a;
+  --color-accent: #b44a2e;
   --color-accent-content: #ffffff;
   --color-neutral: #3d4451;
   --color-neutral-content: #ffffff;
@@ -29,6 +81,48 @@
   --color-error: #ff5724;
 }
 
-@theme {
-  --color-dark: #0f172a;
+body {
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP",
+    sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--brand);
+  color: #14201a;
+}
+
+/* キーボード操作時のフォーカスをブランド色で明示する */
+:focus-visible {
+  outline: 2px solid var(--brand-strong);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/*
+ * ヒーロー検索パネルの背景。
+ * クリームからセージへの面に、湯気のようなドットパターンを重ねて
+ * カフェらしい温かみを出す。ダークでは深いグリーンの面になる。
+ */
+.hero-band {
+  background:
+    radial-gradient(circle at 85% 0%, rgb(224 122 95 / 0.18), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgb(129 178 154 / 0.35), transparent 55%),
+    linear-gradient(160deg, var(--cream) 0%, var(--brand-soft) 100%);
+}
+
+.hero-pattern {
+  background-image: radial-gradient(rgb(47 93 70 / 0.14) 1.2px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+
+.dark .hero-pattern {
+  background-image: radial-gradient(rgb(168 195 178 / 0.16) 1.2px, transparent 1.3px);
 }

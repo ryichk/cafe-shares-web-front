@@ -15,7 +15,7 @@ export default class MyDocument extends Document {
           <link rel='mask-icon' href='/favicons/safari-pinned-tab.svg' color='#000000' />
           <meta name='msapplication-TileColor' content='#ffffff' />
           <meta name='msapplication-config' content='/favicons/browserconfig.xml' />
-          <meta name='theme-color' content='#719885' />
+          <meta name='theme-color' content='#2F5D46' />
         </Head>
         <body>
           <Main />
