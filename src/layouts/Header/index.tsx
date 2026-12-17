@@ -1,8 +1,10 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { useTheme } from 'next-themes';
 import { useSyncExternalStore } from 'react';
 
-import { Logo } from '../../components/Logo';
+import cafeSharesImg from '../../assets/images/cafe-shares.png';
+import cafeSharesImgForDarkMode from '../../assets/images/cafe-shares-for-dark.png';
 import { MoonIcon, SunIcon } from '../../icons';
 
 export const Header: React.FC = () => {
@@ -17,8 +19,12 @@ export const Header: React.FC = () => {
   return (
     <header className='sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur'>
       <div className='mx-auto flex max-w-6xl items-center justify-between px-4 py-3'>
-        <Link href='/' aria-label='Cafe Shares トップ'>
-          <Logo />
+        <Link href='/' aria-label='Cafe Shares トップ' className='block w-44 shrink-0 sm:w-48'>
+          <Image
+            src={isDark ? cafeSharesImgForDarkMode : cafeSharesImg}
+            alt='Cafe Shares'
+            priority
+          />
         </Link>
         <button
           type='button'
