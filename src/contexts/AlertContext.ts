@@ -1,33 +1,3 @@
-import { createContext, Dispatch, SetStateAction } from 'react';
-
-interface IAlertContext {
-  isError: boolean;
-  errorMessage: string;
-  isInfo: boolean;
-  infoMessage: string;
-  isSuccess: boolean;
-  successMessage: string;
-  setIsError: Dispatch<SetStateAction<boolean>>;
-  setErrorMessage: Dispatch<SetStateAction<string>>;
-  setIsInfo: Dispatch<SetStateAction<boolean>>;
-  setInfoMessage: Dispatch<SetStateAction<string>>;
-  setIsSuccess: Dispatch<SetStateAction<boolean>>;
-  setSuccessMessage: Dispatch<SetStateAction<string>>;
-}
-
-const initialContext: IAlertContext = {
-  isError: false,
-  errorMessage: '',
-  isInfo: false,
-  infoMessage: '',
-  isSuccess: false,
-  successMessage: '',
-  setIsError: () => {},
-  setErrorMessage: () => {},
-  setIsInfo: () => {},
-  setInfoMessage: () => {},
-  setIsSuccess: () => {},
-  setSuccessMessage: () => {},
-};
-
-export const AlertContext = createContext<IAlertContext>(initialContext);
+// 認証・投稿機能は初回リリースでは停止しているため、このモジュールは空になっている。
+// 旧実装は git 履歴を参照。AppSync / Cognito / S3 のバックエンドリソースとデータは保持している。
+export {};

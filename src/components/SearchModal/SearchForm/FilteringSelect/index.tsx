@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { SelectProps } from '../../../../interfaces';
+import type { SelectProps } from '../../../../interfaces';
 
 export const FilteringSelect: React.FC<SelectProps> = ({ label, name, data, state, setState }) => {
   const handleChange = (event: React.ChangeEvent<HTMLSelectElement>): void => {

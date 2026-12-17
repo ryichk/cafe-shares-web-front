@@ -1,6 +1,4 @@
-import { VFC } from 'react';
-
-export const Footer: VFC = () => (
+export const Footer: React.FC = () => (
   <footer className='flex justify-center p-5 bg-base-content text-white'>
     <p>
       © 2021{' '}

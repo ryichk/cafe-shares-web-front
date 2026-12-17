@@ -3,63 +3,44 @@ import React, { useState } from 'react';
 
 import { thereOrNot, whetherPossible, largeAreas, sortOrderTypes } from '../../../data';
 import { CloseIcon } from '../../../icons';
-import { convertQueryStringToJSON } from '../../../lib/convert-querystring-to-json';
+import { parseSearchParams, serializeSearchParams, sortOrderToCode } from '../../../lib/cafes/search-params';
 import * as gtag from '../../../lib/gtag';
 import { Button } from '../../Button';
 
 import { FilteringInput } from './FilteringInput';
 import { FilteringSelect } from './FilteringSelect';
 
-export const SearchForm: React.FC = () => {
+export const SearchForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const router = useRouter();
   const { query } = router.query;
-  const params = query
-    ? convertQueryStringToJSON(query as string)
-    : {
-        largeArea: 'Z011',
-        keyword: '',
-        wifi: '0',
-        privateRoom: '0',
-        noSmoking: '0',
-        parking: '0',
-        pet: '0',
-        card: '0',
-        order: '4',
-      };
-  const [largeArea, setLargeArea] = useState<string>(params.largeArea);
+  const params = parseSearchParams(typeof query === 'string' ? query : '');
+  const boolToCode = (value: boolean) => (value ? '1' : '0');
+  const [largeArea, setLargeArea] = useState<string>(params.areaCode);
   const [keyword, setKeyword] = useState<string>(params.keyword);
-  const [wifi, setWifi] = useState<string>(params.wifi);
-  const [privateRoom, setPrivateRoom] = useState<string>(params.privateRoom);
-  const [noSmoking, setNoSmoking] = useState<string>(params.noSmoking);
-  const [parking, setParking] = useState<string>(params.parking);
-  const [pet, setPet] = useState<string>(params.pet);
-  const [card, setCard] = useState<string>(params.card);
-  const [sortOrder, setSortOrder] = useState<string>(params.order);
-
-  const closeSearchForm = () => {
-    const modalToggle: HTMLInputElement = document.getElementById(
-      'search-form',
-    ) as HTMLInputElement;
-    modalToggle.checked = false;
-  };
+  const [wifi, setWifi] = useState<string>(boolToCode(params.wifi));
+  const [privateRoom, setPrivateRoom] = useState<string>(boolToCode(params.privateRoom));
+  const [noSmoking, setNoSmoking] = useState<string>(boolToCode(params.nonSmoking));
+  const [parking, setParking] = useState<string>(boolToCode(params.parking));
+  const [pet, setPet] = useState<string>(boolToCode(params.petAllowed));
+  const [card, setCard] = useState<string>(boolToCode(params.cardAccepted));
+  const [sortOrder, setSortOrder] = useState<string>(sortOrderToCode(params.sortOrder));
 
   const handleSearch = () => {
-    const searchParams = {
-      largeArea,
+    const query = serializeSearchParams({
+      start: 1,
+      areaCode: largeArea,
       keyword,
-      wifi,
-      privateRoom,
-      noSmoking,
-      parking,
-      pet,
-      card,
-      start: '1',
-      order: sortOrder,
-    };
-    const query = new URLSearchParams(searchParams);
-    router.push(`/search/${query}`);
+      wifi: wifi === '1',
+      privateRoom: privateRoom === '1',
+      nonSmoking: noSmoking === '1',
+      parking: parking === '1',
+      petAllowed: pet === '1',
+      cardAccepted: card === '1',
+      sortOrder: sortOrder === '1' ? 'name' : sortOrder === '3' ? 'area' : 'recommended',
+    });
+    void router.push(`/search/${query}`);
 
-    closeSearchForm();
+    onClose();
     gtag.event({
       action: 'search_cafe',
       category: 'Cafe Search',
@@ -90,14 +71,14 @@ export const SearchForm: React.FC = () => {
   };
 
   return (
-    <div className='modal-box flex flex-col justify-center max-w-lg h-full sm:h-3/4 w-full bg-white pt-20 xs:p-10 overflow-y-scroll dark:bg-gray-700'>
+    <div className='modal-box flex flex-col justify-center max-w-lg h-full sm:h-3/4 w-full bg-white overflow-y-scroll dark:bg-gray-700'>
       <div className='max-w-sm w-full m-auto'>
         <div className='flex justify-between dark:text-gray-300'>
           <h2 className='text-2xl font-semibold'>検索条件</h2>
           <div className='modal-action mt-0'>
-            <label htmlFor='search-form'>
+            <button type='button' onClick={onClose} aria-label='閉じる'>
               <CloseIcon />
-            </label>
+            </button>
           </div>
         </div>
         <div className='flex flex-col my-4 dark:text-gray-300'>

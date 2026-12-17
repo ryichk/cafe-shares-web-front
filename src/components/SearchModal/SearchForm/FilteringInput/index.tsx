@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { InputProps } from '../../.../../../../interfaces';
+import type { InputProps } from '../../../../interfaces';
 
 export const FilteringInput: React.FC<InputProps> = ({
   label,

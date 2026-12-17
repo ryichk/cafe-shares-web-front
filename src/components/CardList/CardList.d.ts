@@ -1,6 +1,5 @@
-import type { CafeInfo } from '../../interfaces';
+import type { Cafe } from '../../lib/cafes/types';
 
 export interface CardListProps {
-  loading: boolean;
-  cafes: Array<CafeInfo>;
+  cafes: Array<Cafe>;
 }
