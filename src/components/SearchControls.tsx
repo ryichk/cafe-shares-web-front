@@ -1,73 +1,123 @@
 import { useRouter } from 'next/router';
+import { useState } from 'react';
 
 import { largeAreas } from '../data';
+import { CheckIcon, LocationIcon, SearchIcon } from '../icons';
 import type { CafeSearchParams } from '../lib/cafes/types';
 import { serializeSearchParams } from '../lib/cafes/search-params';
+import { ATTRIBUTE_LABELS, AttributeIcon, type AttributeKey } from './AttributeIcon';
 import { SearchModal } from './SearchModal';
 
-type ChipKey = 'wifi' | 'privateRoom' | 'nonSmoking' | 'parking' | 'petAllowed' | 'cardAccepted';
-
-const CHIPS: Array<{ key: ChipKey; label: string }> = [
-  { key: 'wifi', label: 'Wi-Fi' },
-  { key: 'privateRoom', label: '個室' },
-  { key: 'nonSmoking', label: '禁煙席' },
-  { key: 'parking', label: '駐車場' },
-  { key: 'petAllowed', label: 'ペット可' },
-  { key: 'cardAccepted', label: 'カード可' },
+const CHIP_KEYS: Array<AttributeKey> = [
+  'wifi',
+  'privateRoom',
+  'nonSmoking',
+  'parking',
+  'petAllowed',
+  'cardAccepted',
 ];
 
 /**
- * モバイルファーストの検索コントロール。
- * エリア選択と条件チップは1タップで検索へ反映し、詳細条件はボトムシート（SearchModal）で開く。
+ * ヒーロー検索パネル。
+ * エリア選択・キーワード・条件チップを1つのまとまりにし、
+ * チップは1タップで検索へ反映、詳細条件はボトムシート（SearchModal）で開く。
  * 将来の属性（電源など）もチップとして追加できる形にしている。
  */
 export const SearchControls: React.FC<{ searchParams: CafeSearchParams }> = ({
   searchParams,
 }) => {
   const router = useRouter();
+  const [keyword, setKeyword] = useState(searchParams.keyword);
   const apply = (next: CafeSearchParams) => {
     void router.push(`/search/${serializeSearchParams({ ...next, start: 1 })}`);
   };
 
   return (
-    <section className='mx-auto max-w-6xl px-4 pt-6'>
-      <h1 className='text-2xl font-bold text-ink sm:text-3xl'>カフェを探す</h1>
-      <p className='mt-1 text-sm text-muted'>エリアと条件で、目的に合うカフェを絞り込めます。</p>
-      <div className='mt-4 flex flex-wrap items-center gap-2'>
-        <label className='sr-only' htmlFor='area-select'>
-          エリア
-        </label>
-        <select
-          id='area-select'
-          className='select select-bordered select-sm w-40 bg-surface text-ink'
-          value={searchParams.areaCode}
-          onChange={(event) => apply({ ...searchParams, areaCode: event.target.value })}
-        >
-          {largeAreas.map((area) => (
-            <option key={area.code} value={area.code}>
-              {area.name}
-            </option>
-          ))}
-        </select>
-        {CHIPS.map(({ key, label }) => {
-          const active = searchParams[key];
-          return (
+    <section className='hero-band relative overflow-hidden border-b border-line'>
+      <div className='hero-pattern pointer-events-none absolute inset-0' aria-hidden='true' />
+      <div className='relative mx-auto max-w-6xl px-4 pb-8 pt-8 sm:pb-10 sm:pt-12'>
+        <p className='text-xs font-bold tracking-[0.2em] text-terracotta-strong'>
+          目的に合うカフェ探し
+        </p>
+        <h1 className='mt-2 text-3xl font-bold leading-tight text-ink sm:text-4xl'>
+          今日のカフェを、
+          <br className='sm:hidden' />
+          条件で見つける。
+        </h1>
+        <p className='mt-2 max-w-xl text-sm text-muted sm:text-base'>
+          作業、打ち合わせ、ペットとの時間。エリアと条件で、目的に合うカフェを絞り込めます。
+        </p>
+
+        <div className='mt-6 rounded-3xl border border-line bg-surface/95 p-4 shadow-md backdrop-blur sm:p-5'>
+          <form
+            className='flex flex-col gap-2 sm:flex-row'
+            onSubmit={(event) => {
+              event.preventDefault();
+              apply({ ...searchParams, keyword: keyword.trim() });
+            }}
+          >
+            <label className='relative shrink-0 sm:w-48'>
+              <span className='sr-only'>エリア</span>
+              <LocationIcon classes='pointer-events-none absolute left-3 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-brand-strong' />
+              <select
+                className='select w-full border border-line bg-surface-muted/60 pl-10 font-medium text-ink'
+                value={searchParams.areaCode}
+                onChange={(event) => apply({ ...searchParams, areaCode: event.target.value })}
+              >
+                {largeAreas.map((area) => (
+                  <option key={area.code} value={area.code}>
+                    {area.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className='relative flex-1'>
+              <span className='sr-only'>キーワード（駅名・店名）</span>
+              <SearchIcon classes='pointer-events-none absolute left-3 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-muted' />
+              <input
+                type='search'
+                value={keyword}
+                onChange={(event) => setKeyword(event.target.value)}
+                placeholder='駅名・店名で探す（例: 恵比寿）'
+                className='input w-full border border-line bg-surface-muted/60 pl-10 text-ink placeholder:text-muted'
+              />
+            </label>
             <button
-              key={key}
-              type='button'
-              aria-pressed={active}
-              onClick={() => apply({ ...searchParams, [key]: !active })}
-              className={
-                active
-                  ? 'btn btn-sm rounded-full border-brand-strong bg-brand-strong text-on-brand'
-                  : 'btn btn-sm rounded-full border-line bg-surface text-ink'
-              }
+              type='submit'
+              className='btn border-brand-strong bg-brand-strong px-6 text-on-brand hover:opacity-90'
             >
-              {label}
+              <SearchIcon classes='h-5 w-5' />
+              探す
             </button>
-          );
-        })}
-        <SearchModal />
+          </form>
+
+          <div className='mt-4 flex flex-wrap items-center gap-2'>
+            {CHIP_KEYS.map((key) => {
+              const active = searchParams[key];
+              return (
+                <button
+                  key={key}
+                  type='button'
+                  aria-pressed={active}
+                  onClick={() => apply({ ...searchParams, [key]: !active })}
+                  className={
+                    active
+                      ? 'btn btn-sm gap-1.5 rounded-full border-brand-strong bg-brand-strong text-on-brand shadow-sm'
+                      : 'btn btn-sm gap-1.5 rounded-full border-line bg-surface text-ink hover:border-brand hover:bg-brand-soft'
+                  }
+                >
+                  {active ? (
+                    <CheckIcon classes='h-4 w-4' />
+                  ) : (
+                    <AttributeIcon attribute={key} classes='h-4 w-4 text-brand-strong' />
+                  )}
+                  {ATTRIBUTE_LABELS[key]}
+                </button>
+              );
+            })}
+            <SearchModal />
+          </div>
+        </div>
       </div>
     </section>
   );

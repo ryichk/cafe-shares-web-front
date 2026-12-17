@@ -1,16 +1,57 @@
+import Image from 'next/image';
+import Link from 'next/link';
+
+import cafeSharesImgForDarkMode from '../../assets/images/cafe-shares-for-dark.png';
+import hotpepperImg from '../../assets/images/hotpepper-s.gif';
+
+/**
+ * フッター。データ提供元のクレジット表示はここに集約する
+ * （検索結果・詳細ページの本文中には置かない）。
+ */
 export const Footer: React.FC = () => (
-  <footer className='mt-16 border-t border-line bg-surface-muted px-4 py-8 text-center text-sm text-muted'>
-    <p>
-      © 2021{' '}
-      <a
-        href='https://github.com/ryichk'
-        target='_blank'
-        rel='noopener noreferrer'
-        className='link text-brand-strong'
-      >
-        ryichk
-      </a>
-    </p>
-    <p className='mt-2 text-xs'>店舗情報はデータ提供元の表示に基づきます。営業時間等は店舗へご確認ください。</p>
+  <footer className='mt-16 bg-[#2f5d46] text-[#f4f1de] dark:bg-[#1b2a21]'>
+    <div className='mx-auto max-w-6xl px-4 py-10'>
+      <div className='flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between'>
+        <div>
+          <Link href='/' aria-label='Cafe Shares トップ' className='block w-44'>
+            <Image src={cafeSharesImgForDarkMode} alt='Cafe Shares' />
+          </Link>
+          <p className='mt-3 max-w-sm text-sm leading-relaxed text-[#f4f1de]/80'>
+            エリアと条件で、目的に合うカフェを探せる検索サイトです。
+          </p>
+        </div>
+        <div className='space-y-3 text-sm'>
+          <p className='flex items-center gap-2'>
+            <span className='inline-block rounded bg-white px-1.5 py-1'>
+              <Image
+                src={hotpepperImg}
+                alt='Powered by ホットペッパーグルメ Webサービス'
+              />
+            </span>
+          </p>
+          <p className='text-xs leading-relaxed text-[#f4f1de]/70'>
+            店舗情報はデータ提供元の表示に基づきます。
+            <br />
+            営業時間・空席状況等は店舗へご確認ください。
+          </p>
+        </div>
+      </div>
+      <div className='mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 text-sm text-[#f4f1de]/80'>
+        <p>
+          © {new Date().getFullYear()}{' '}
+          <a
+            href='https://github.com/ryichk'
+            target='_blank'
+            rel='noopener noreferrer'
+            className='font-medium text-[#f4f1de] underline-offset-4 hover:underline'
+          >
+            ryichk
+          </a>
+        </p>
+        <Link href='/' className='underline-offset-4 hover:underline'>
+          カフェを探す
+        </Link>
+      </div>
+    </div>
   </footer>
 );

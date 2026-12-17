@@ -90,4 +90,39 @@ body {
     "Hiragino Kaku Gothic ProN",
     "Noto Sans JP",
     sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--brand);
+  color: #14201a;
+}
+
+/* キーボード操作時のフォーカスをブランド色で明示する */
+:focus-visible {
+  outline: 2px solid var(--brand-strong);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/*
+ * ヒーロー検索パネルの背景。
+ * クリームからセージへの面に、湯気のようなドットパターンを重ねて
+ * カフェらしい温かみを出す。ダークでは深いグリーンの面になる。
+ */
+.hero-band {
+  background:
+    radial-gradient(circle at 85% 0%, rgb(224 122 95 / 0.18), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgb(129 178 154 / 0.35), transparent 55%),
+    linear-gradient(160deg, var(--cream) 0%, var(--brand-soft) 100%);
+}
+
+.hero-pattern {
+  background-image: radial-gradient(rgb(47 93 70 / 0.14) 1.2px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+
+.dark .hero-pattern {
+  background-image: radial-gradient(rgb(168 195 178 / 0.16) 1.2px, transparent 1.3px);
 }

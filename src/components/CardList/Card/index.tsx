@@ -1,29 +1,37 @@
 import Link from 'next/link';
 import React from 'react';
 
-import type { Cafe } from '../../../lib/cafes/types';
 import { LocationIcon } from '../../../icons';
+import type { Cafe } from '../../../lib/cafes/types';
+import { ATTRIBUTE_LABELS, AttributeIcon, type AttributeKey } from '../../AttributeIcon';
+import { CafePhoto } from '../../CafePhoto';
 
-const BADGES: Array<{ key: keyof Cafe['attributes']; label: string }> = [
-  { key: 'wifi', label: 'Wi-Fi' },
-  { key: 'privateRoom', label: '個室' },
-  { key: 'nonSmoking', label: '禁煙席' },
-  { key: 'parking', label: '駐車場' },
-  { key: 'petAllowed', label: 'ペット可' },
-  { key: 'cardAccepted', label: 'カード可' },
+const BADGE_KEYS: Array<AttributeKey> = [
+  'wifi',
+  'privateRoom',
+  'nonSmoking',
+  'parking',
+  'petAllowed',
+  'cardAccepted',
 ];
 
-export const AttributeBadges: React.FC<{ cafe: Cafe }> = ({ cafe }) => {
-  const active = BADGES.filter(({ key }) => cafe.attributes[key]);
+export const AttributeBadges: React.FC<{ cafe: Cafe; size?: 'sm' | 'md' }> = ({
+  cafe,
+  size = 'sm',
+}) => {
+  const active = BADGE_KEYS.filter((key) => cafe.attributes[key]);
   if (active.length === 0) return null;
   return (
-    <ul className='flex flex-wrap gap-1' aria-label='属性'>
-      {active.map(({ key, label }) => (
+    <ul className='flex flex-wrap gap-1.5' aria-label='属性'>
+      {active.map((key) => (
         <li
           key={key}
-          className='rounded-full bg-brand-soft px-2 py-0.5 text-xs font-medium text-brand-strong'
+          className={`inline-flex items-center gap-1 rounded-full bg-brand-soft font-medium text-brand-strong ${
+            size === 'md' ? 'px-3 py-1 text-sm' : 'px-2.5 py-0.5 text-xs'
+          }`}
         >
-          {label}
+          <AttributeIcon attribute={key} classes={size === 'md' ? 'h-4 w-4' : 'h-3.5 w-3.5'} />
+          {ATTRIBUTE_LABELS[key]}
         </li>
       ))}
     </ul>
@@ -33,27 +41,39 @@ export const AttributeBadges: React.FC<{ cafe: Cafe }> = ({ cafe }) => {
 export const Card: React.FC<{ cafe: Cafe }> = ({ cafe }) => (
   <Link
     href={`/cafe/${cafe.id}`}
-    className='block overflow-hidden rounded-card border border-line bg-surface shadow-sm transition hover:shadow-md'
+    className='group block overflow-hidden rounded-card border border-line bg-surface shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-brand hover:shadow-lg active:translate-y-0'
   >
-    <div
-      className='h-44 bg-surface-muted bg-cover bg-center'
-      style={{ backgroundImage: `url(${cafe.imageUrl})` }}
-      role='img'
-      aria-label={cafe.name}
-    />
-    <div className='space-y-2 p-4'>
-      <h2 className='text-lg font-bold leading-snug text-ink'>{cafe.name}</h2>
-      {cafe.catchCopy ? <p className='text-sm text-muted'>{cafe.catchCopy}</p> : null}
+    <CafePhoto imageUrl={cafe.imageUrl} name={cafe.name} className='aspect-[16/10]'>
+      <div
+        className='pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 to-transparent'
+        aria-hidden='true'
+      />
+      {cafe.genreLabel ? (
+        <span className='absolute bottom-3 left-3 rounded-full bg-black/55 px-2.5 py-0.5 text-xs font-medium text-white backdrop-blur-sm'>
+          {cafe.genreLabel}
+        </span>
+      ) : null}
+      {cafe.budgetLabel ? (
+        <span className='absolute bottom-3 right-3 rounded-full bg-surface/90 px-2.5 py-0.5 text-xs font-bold text-brand-strong backdrop-blur-sm'>
+          予算 {cafe.budgetLabel}
+        </span>
+      ) : null}
+    </CafePhoto>
+    <div className='space-y-2.5 p-4 sm:p-5'>
+      <h2 className='text-lg font-bold leading-snug text-ink group-hover:text-brand-strong'>
+        {cafe.name}
+      </h2>
+      {cafe.catchCopy ? (
+        <p className='line-clamp-2 text-sm leading-relaxed text-muted'>{cafe.catchCopy}</p>
+      ) : null}
       <AttributeBadges cafe={cafe} />
-      <p className='flex items-center gap-1 text-xs text-muted'>
-        <LocationIcon classes='h-4 w-4 shrink-0' />
+      <p className='flex items-center gap-1 border-t border-line pt-2.5 text-xs text-muted'>
+        <LocationIcon classes='h-4 w-4 shrink-0 text-brand-strong' />
         <span>
           {cafe.areaLabel}
           {cafe.stationName ? `・${cafe.stationName}駅` : ''}
-          {cafe.budgetLabel ? `・予算 ${cafe.budgetLabel}` : ''}
         </span>
       </p>
-      <p className='text-xs text-muted'>{cafe.genreLabel}</p>
     </div>
   </Link>
 );

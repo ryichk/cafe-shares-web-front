@@ -1,11 +1,11 @@
 import type { GetServerSideProps, NextPage } from 'next';
 import Head from 'next/head';
-import Image from 'next/image';
 import Link from 'next/link';
 
-import hotpepperImg from '../../assets/images/hotpepper-s.gif';
 import { Map } from '../../components';
+import { CafePhoto } from '../../components/CafePhoto';
 import { AttributeBadges } from '../../components/CardList/Card';
+import { ArrowLeftIcon, LocationIcon } from '../../icons';
 import { getCafeById } from '../../lib/cafes';
 import type { Cafe } from '../../lib/cafes/types';
 import * as gtag from '../../lib/gtag';
@@ -17,10 +17,13 @@ const CafePage: NextPage<{ cafe: Cafe | null }> = ({ cafe }) => {
       <>
         <Header />
         <main className='mx-auto max-w-3xl px-4 py-10'>
-          <div className='rounded-card border border-line bg-surface-muted p-6 text-center'>
-            <p className='font-bold text-ink'>現在、この店舗の情報を取得できません</p>
-            <p className='mt-1 text-sm text-muted'>時間をおいて再度お試しください。</p>
-            <Link href='/' className='btn btn-sm mt-4 border-brand-strong bg-brand-strong text-on-brand'>
+          <div className='rounded-3xl border border-dashed border-line bg-surface-muted px-6 py-12 text-center'>
+            <p className='text-lg font-bold text-ink'>現在、この店舗の情報を取得できません</p>
+            <p className='mt-2 text-sm text-muted'>時間をおいて再度お試しください。</p>
+            <Link
+              href='/'
+              className='btn btn-sm mt-5 border-brand-strong bg-brand-strong text-on-brand'
+            >
               カフェ一覧へ戻る
             </Link>
           </div>
@@ -45,75 +48,118 @@ const CafePage: NextPage<{ cafe: Cafe | null }> = ({ cafe }) => {
         <meta property='og:image' content={cafe.imageUrl} />
       </Head>
       <Header />
-      <main className='mx-auto max-w-4xl px-4 pb-28 pt-6 sm:pb-10'>
-        <div className='mb-3'>
-          <Image src={hotpepperImg} alt='Powered by ホットペッパーグルメ Webサービス' />
+      <main className='mx-auto max-w-4xl px-4 pb-28 pt-5 sm:pb-12 sm:pt-8'>
+        <Link
+          href='/'
+          className='inline-flex items-center gap-1 text-sm font-medium text-brand-strong underline-offset-4 hover:underline'
+        >
+          <ArrowLeftIcon classes='h-4 w-4' />
+          カフェ一覧へ戻る
+        </Link>
+
+        <CafePhoto
+          imageUrl={cafe.imageUrl}
+          name={cafe.name}
+          className='group mt-4 aspect-[16/9] rounded-3xl shadow-md'
+        >
+          <div
+            className='pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/50 to-transparent'
+            aria-hidden='true'
+          />
+          {cafe.genreLabel ? (
+            <span className='absolute bottom-4 left-4 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm'>
+              {cafe.genreLabel}
+            </span>
+          ) : null}
+          {cafe.budgetLabel ? (
+            <span className='absolute bottom-4 right-4 rounded-full bg-surface/90 px-3 py-1 text-xs font-bold text-brand-strong backdrop-blur-sm'>
+              予算 {cafe.budgetLabel}
+            </span>
+          ) : null}
+        </CafePhoto>
+
+        <h1 className='mt-6 text-3xl font-bold leading-tight text-ink sm:text-4xl'>
+          {cafe.name}
+        </h1>
+        {cafe.catchCopy ? (
+          <p className='mt-2 text-base leading-relaxed text-muted sm:text-lg'>{cafe.catchCopy}</p>
+        ) : null}
+        <div className='mt-4'>
+          <AttributeBadges cafe={cafe} size='md' />
         </div>
-        <h1 className='text-3xl font-bold leading-tight text-ink sm:text-4xl'>{cafe.name}</h1>
-        {cafe.catchCopy ? <p className='mt-2 text-lg text-muted'>{cafe.catchCopy}</p> : null}
-        <div className='mt-3'>
-          <AttributeBadges cafe={cafe} />
-        </div>
-        <p className='mt-2 text-sm text-muted'>
-          {cafe.areaLabel}
-          {cafe.stationName ? `・${cafe.stationName}駅` : ''}
-          {cafe.budgetLabel ? `・予算 ${cafe.budgetLabel}` : ''}
+        <p className='mt-3 flex items-center gap-1 text-sm text-muted'>
+          <LocationIcon classes='h-4 w-4 shrink-0 text-brand-strong' />
+          <span>
+            {cafe.areaLabel}
+            {cafe.stationName ? `・${cafe.stationName}駅` : ''}
+          </span>
         </p>
 
-        <div
-          className='mt-5 h-56 rounded-card bg-surface-muted bg-cover bg-center sm:h-96'
-          style={{ backgroundImage: `url(${cafe.imageUrl})` }}
-          role='img'
-          aria-label={cafe.name}
-        />
-
-        <section className='mt-6' aria-label='店舗情報'>
-          <h2 className='text-xl font-bold text-ink'>店舗情報</h2>
-          <dl className='mt-3 divide-y divide-line border-y border-line'>
+        <section
+          className='mt-8 rounded-3xl border border-line bg-surface p-5 shadow-sm sm:p-6'
+          aria-label='店舗情報'
+        >
+          <h2 className='flex items-center gap-2 text-xl font-bold text-ink'>
+            <span className='h-5 w-1 rounded-full bg-terracotta' aria-hidden='true' />
+            店舗情報
+          </h2>
+          <dl className='mt-4 divide-y divide-line'>
             {cafe.details
               .filter(({ value }) => value)
               .map(({ label, value }) => (
-                <div className='flex gap-4 py-3' key={label}>
-                  <dt className='w-1/3 shrink-0 font-bold text-ink sm:w-1/4'>{label}</dt>
-                  <dd className='text-muted'>{value}</dd>
+                <div className='flex gap-4 py-3 first:pt-0 last:pb-0' key={label}>
+                  <dt className='w-28 shrink-0 text-sm font-bold text-muted sm:w-36'>{label}</dt>
+                  <dd className='text-sm leading-relaxed text-ink sm:text-base'>{value}</dd>
                 </div>
               ))}
           </dl>
         </section>
 
         <section className='mt-6' aria-label='地図'>
-          <h2 className='text-xl font-bold text-ink'>地図</h2>
-          <div className='mt-3 overflow-hidden rounded-card border border-line'>
+          <h2 className='flex items-center gap-2 text-xl font-bold text-ink'>
+            <span className='h-5 w-1 rounded-full bg-terracotta' aria-hidden='true' />
+            地図
+          </h2>
+          <div className='mt-3 overflow-hidden rounded-3xl border border-line shadow-sm'>
             <Map
               center={{ lat: cafe.latitude, lng: cafe.longitude }}
               zoom={15}
               containerStyle={{ width: '100%', height: '280px' }}
             />
           </div>
-          <p className='mt-2 text-sm text-muted'>{cafe.address}</p>
+          <p className='mt-2 flex items-center gap-1 text-sm text-muted'>
+            <LocationIcon classes='h-4 w-4 shrink-0 text-brand-strong' />
+            {cafe.address}
+          </p>
         </section>
 
-        <div className='mt-8 hidden sm:block'>
+        <div className='mt-8 hidden items-center justify-between gap-4 rounded-3xl border border-line bg-brand-soft p-6 sm:flex'>
+          <div>
+            <p className='font-bold text-ink'>空席・予約はホットペッパーで</p>
+            <p className='mt-1 text-sm text-muted'>
+              最新の営業時間やクーポンは、店舗ページでご確認ください。
+            </p>
+          </div>
           <a
             href={cafe.externalUrl}
             target='_blank'
             rel='noopener noreferrer'
             onClick={outbound}
-            className='btn btn-wide border-brand-strong bg-brand-strong text-on-brand'
+            className='btn shrink-0 border-brand-strong bg-brand-strong px-6 text-on-brand shadow-sm hover:opacity-90'
           >
-            ホットペッパーで店舗・予約を見る
+            店舗・予約を見る
           </a>
         </div>
       </main>
 
       {/* モバイルでは送客CTAを下部固定 */}
-      <div className='fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 p-3 backdrop-blur sm:hidden'>
+      <div className='fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgb(0_0_0/0.08)] backdrop-blur sm:hidden'>
         <a
           href={cafe.externalUrl}
           target='_blank'
           rel='noopener noreferrer'
           onClick={outbound}
-          className='btn w-full border-brand-strong bg-brand-strong text-on-brand'
+          className='btn w-full border-brand-strong bg-brand-strong text-base text-on-brand shadow-sm'
         >
           ホットペッパーで店舗・予約を見る
         </a>

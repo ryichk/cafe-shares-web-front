@@ -1,11 +1,23 @@
 export const CafeSkeleton: React.FC = () => (
-  <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3' aria-busy='true'>
+  <div
+    className='grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'
+    aria-busy='true'
+    aria-label='店舗情報を読み込み中'
+  >
     {Array.from({ length: 6 }).map((_, index) => (
-      <div key={index} className='overflow-hidden rounded-card border border-line bg-surface'>
-        <div className='skeleton h-44 w-full rounded-none' />
-        <div className='space-y-2 p-4'>
-          <div className='skeleton h-5 w-2/3' />
+      <div
+        key={index}
+        className='overflow-hidden rounded-card border border-line bg-surface shadow-sm'
+      >
+        <div className='skeleton aspect-[16/10] w-full rounded-none' />
+        <div className='space-y-2.5 p-4 sm:p-5'>
+          <div className='skeleton h-6 w-2/3' />
           <div className='skeleton h-4 w-full' />
+          <div className='flex gap-1.5'>
+            <div className='skeleton h-6 w-16 rounded-full' />
+            <div className='skeleton h-6 w-20 rounded-full' />
+            <div className='skeleton h-6 w-14 rounded-full' />
+          </div>
           <div className='skeleton h-4 w-1/2' />
         </div>
       </div>

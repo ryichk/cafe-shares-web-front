@@ -8,10 +8,10 @@ export const SearchModal: React.FC = () => {
     <>
       <button
         type='button'
-        className='btn btn-sm rounded-full border-line bg-surface text-ink'
+        className='btn btn-sm gap-1.5 rounded-full border-dashed border-brand bg-surface text-brand-strong hover:bg-brand-soft'
         onClick={() => dialogRef.current?.showModal()}
       >
-        条件を絞る
+        詳細条件
       </button>
       <dialog ref={dialogRef} className='modal modal-bottom sm:modal-middle'>
         <SearchForm onClose={() => dialogRef.current?.close()} />

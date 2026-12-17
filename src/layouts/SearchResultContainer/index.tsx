@@ -1,7 +1,6 @@
-import Image from 'next/image';
+import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import hotpepperImg from '../../assets/images/hotpepper-s.gif';
 import { CafeMap } from '../../components/CafeMap';
 import { CafeSkeleton } from '../../components/CafeSkeleton';
 import { CardList } from '../../components';
@@ -61,22 +60,28 @@ export const SearchResultContainer: React.FC<SearchResultContainerProps> = ({
   }, [hasMore, loadMore, view]);
 
   return (
-    <section className='mx-auto max-w-6xl px-4 py-6'>
-      <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
-        <p className='text-sm text-muted'>
-          <span className='font-bold text-ink'>{totalCount.toLocaleString()}</span> 件のカフェ
+    <section className='mx-auto max-w-6xl px-4 py-6 sm:py-8'>
+      {/* 件数と表示切り替えはスクロール追従。クレジット表示はフッターに置く */}
+      <div className='sticky top-[3.75rem] z-30 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface/90 px-4 py-2.5 shadow-sm backdrop-blur'>
+        <p className='text-sm text-muted' aria-live='polite'>
+          <span className='text-lg font-bold text-brand-strong'>
+            {totalCount.toLocaleString()}
+          </span>{' '}
+          件のカフェ
         </p>
-        <div className='flex items-center gap-3'>
-          <Image src={hotpepperImg} alt='Powered by ホットペッパーグルメ Webサービス' />
-          <div className='join' role='group' aria-label='表示切り替え'>
+        <div
+          className='flex rounded-full border border-line bg-surface-muted p-1'
+          role='group'
+          aria-label='表示切り替え'
+        >
             <button
               type='button'
               aria-pressed={view === 'list'}
               onClick={() => setView('list')}
               className={
                 view === 'list'
-                  ? 'btn btn-sm join-item border-brand-strong bg-brand-strong text-on-brand'
-                  : 'btn btn-sm join-item border-line bg-surface text-ink'
+                  ? 'rounded-full bg-brand-strong px-4 py-1.5 text-sm font-bold text-on-brand shadow-sm transition'
+                  : 'rounded-full px-4 py-1.5 text-sm font-medium text-muted transition hover:text-ink'
               }
             >
               一覧
@@ -87,25 +92,40 @@ export const SearchResultContainer: React.FC<SearchResultContainerProps> = ({
               onClick={() => setView('map')}
               className={
                 view === 'map'
-                  ? 'btn btn-sm join-item border-brand-strong bg-brand-strong text-on-brand'
-                  : 'btn btn-sm join-item border-line bg-surface text-ink'
+                  ? 'rounded-full bg-brand-strong px-4 py-1.5 text-sm font-bold text-on-brand shadow-sm transition'
+                  : 'rounded-full px-4 py-1.5 text-sm font-medium text-muted transition hover:text-ink'
               }
             >
               地図
             </button>
-          </div>
         </div>
       </div>
 
       {initialResult.unavailable ? (
-        <div className='rounded-card border border-line bg-surface-muted p-6 text-center'>
-          <p className='font-bold text-ink'>現在、店舗情報を取得できません</p>
-          <p className='mt-1 text-sm text-muted'>時間をおいて再度お試しください。</p>
+        <div className='rounded-3xl border border-dashed border-line bg-surface-muted px-6 py-12 text-center'>
+          <p className='text-lg font-bold text-ink'>現在、店舗情報を取得できません</p>
+          <p className='mt-2 text-sm text-muted'>
+            時間をおいて再度お試しください。条件を変えると表示される場合があります。
+          </p>
+          <Link
+            href='/'
+            className='btn btn-sm mt-5 border-brand-strong bg-brand-strong text-on-brand'
+          >
+            条件をリセットして探す
+          </Link>
         </div>
       ) : totalCount === 0 ? (
-        <div className='rounded-card border border-line bg-surface-muted p-6 text-center'>
-          <p className='font-bold text-ink'>条件に合うカフェが見つかりませんでした</p>
-          <p className='mt-1 text-sm text-muted'>エリアや条件を変えてお試しください。</p>
+        <div className='rounded-3xl border border-dashed border-line bg-surface-muted px-6 py-12 text-center'>
+          <p className='text-lg font-bold text-ink'>条件に合うカフェが見つかりませんでした</p>
+          <p className='mt-2 text-sm text-muted'>
+            条件を1つ外すか、エリアを広げると見つかるかもしれません。
+          </p>
+          <Link
+            href='/'
+            className='btn btn-sm mt-5 border-brand-strong bg-brand-strong text-on-brand'
+          >
+            条件をリセットして探す
+          </Link>
         </div>
       ) : view === 'map' ? (
         <CafeMap cafes={cafes} />
@@ -113,7 +133,7 @@ export const SearchResultContainer: React.FC<SearchResultContainerProps> = ({
         <>
           <CardList cafes={cafes} />
           {loading ? (
-            <div className='mt-4'>
+            <div className='mt-5' aria-label='読み込み中'>
               <CafeSkeleton />
             </div>
           ) : null}
