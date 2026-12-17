@@ -1,105 +1,85 @@
 import Image from 'next/image';
-import { useState, useEffect, useRef, VFC } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import hotpepperImg from '../../assets/images/hotpepper-s.gif';
-import { Button, CardList } from '../../components';
-import type { CafeInfo, HotpepperResponse, ResultCounts, SearchKey } from '../../interfaces';
-import * as gtag from '../../lib/gtag';
+import { CardList } from '../../components';
+import type { Cafe, CafeSearchParams, CafeSearchResult } from '../../lib/cafes/types';
+import { serializeSearchParams } from '../../lib/cafes/search-params';
 
 export interface SearchResultContainerProps {
-  results: HotpepperResponse['results'];
-  searchParams: Record<SearchKey, string>;
-  setSearchParams: React.Dispatch<
-    Record<SearchKey, string> | ((prev: Record<SearchKey, string>) => Record<SearchKey, string>)
-  >;
+  initialResult: CafeSearchResult;
+  searchParams: CafeSearchParams;
 }
 
-export const SearchResultContainer: VFC<SearchResultContainerProps> = ({
-  results,
+export const SearchResultContainer: React.FC<SearchResultContainerProps> = ({
+  initialResult,
   searchParams,
-  setSearchParams,
 }) => {
-  const [loading, setLoading] = useState<boolean>(true);
-  const [shop, setShops] = useState<Array<CafeInfo>>(results.shop);
-  const [page, setPage] = useState<ResultCounts>({
-    results_available: Number(results.results_available),
-    results_returned: Number(results.results_returned),
-    results_start: Number(results.results_start),
-  });
+  const [cafes, setCafes] = useState<Array<Cafe>>(initialResult.cafes);
+  const [totalCount] = useState(initialResult.totalCount);
+  const [nextStart, setNextStart] = useState(
+    initialResult.start + initialResult.returnedCount,
+  );
+  const [loading, setLoading] = useState(false);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const loadingRef = useRef(false);
 
-  const lastCafeCardRef = useRef();
+  const hasMore = !initialResult.unavailable && cafes.length < totalCount;
 
-  useEffect(() => {
-    const request = async () => {
-      setLoading(true);
-      const query = new URLSearchParams(searchParams);
+  const loadMore = useCallback(async () => {
+    if (loadingRef.current) return;
+    loadingRef.current = true;
+    setLoading(true);
+    try {
+      const query = serializeSearchParams({ ...searchParams, start: nextStart });
       const response = await fetch(`/api/search?${query}`);
-      const hotpepperResponse: HotpepperResponse = await response.json();
-      const results = hotpepperResponse.results;
-
-      setPage({
-        results_available: Number(results.results_available),
-        results_returned: Number(results.results_returned),
-        results_start: Number(results.results_start),
-      });
-
-      if (Number(results.results_start) === 1 || Number(results.results_returned) === 0) {
-        setShops(results.shop);
-        setLoading(false);
-        return;
+      const result = (await response.json()) as CafeSearchResult;
+      if (result.cafes.length > 0) {
+        setCafes((prev) => [...prev, ...result.cafes]);
+        setNextStart(result.start + result.returnedCount);
       }
-
-      setShops((prev: Array<CafeInfo>) => {
-        setLoading(false);
-        return [...prev, ...results.shop];
-      });
-    };
-
-    request();
-  }, [searchParams]);
+    } catch {
+      // 取得失敗時は現在の表示を維持する
+    } finally {
+      loadingRef.current = false;
+      setLoading(false);
+    }
+  }, [nextStart, searchParams]);
 
   useEffect(() => {
-    const handleReadMore = (): void => {
-      if (shop.length === page.results_available) return;
-
-      setSearchParams((prev) => {
-        return {
-          ...prev,
-          start: String(Number(prev.start) + 10),
-        };
-      });
-    };
-
-    const option = {
-      rootMargin: '0px',
-      threshold: 0,
-    };
-    const observer = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) {
-        handleReadMore();
-      }
-    }, option);
-    if (lastCafeCardRef.current) {
-      observer.observe(lastCafeCardRef.current);
-    }
-  }, []);
+    const sentinel = sentinelRef.current;
+    if (!sentinel || !hasMore) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          void loadMore();
+        }
+      },
+      { rootMargin: '0px', threshold: 0 },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [hasMore, loadMore]);
 
   return (
     <div className='container max-w-full mx-auto py-7'>
       <div className='flex max-w-md m-auto mb-5 text-gray-600'>
-        <span className='m-auto'>{page.results_available.toLocaleString()} cafes</span>
+        <span className='m-auto'>{totalCount.toLocaleString()} cafes</span>
         <div className='m-auto'>
-          <Image src={hotpepperImg} alt='hotpepper' />
+          <Image src={hotpepperImg} alt='Powered by ホットペッパーグルメ Webサービス' />
         </div>
       </div>
       <div className='flex flex-wrap lg:flex-row sm:flex-col sm:justify-center'>
-        {page.results_available === 0 ? (
+        {initialResult.unavailable ? (
+          <p className='m-10'>現在、店舗情報を取得できません。時間をおいて再度お試しください。</p>
+        ) : totalCount === 0 ? (
           <p className='m-10'>お探しの条件では検索結果がヒットしませんでした。</p>
         ) : (
-          <CardList loading={loading} cafes={shop} />
+          <CardList cafes={cafes} />
         )}
       </div>
-      {shop.length === page.results_available ? <></> : <div ref={lastCafeCardRef} />}
+      {loading ? <p className='text-center text-gray-500'>Loading...</p> : null}
+      {hasMore ? <div ref={sentinelRef} /> : null}
     </div>
   );
 };

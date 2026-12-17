@@ -1,8 +1,8 @@
-import { VFC, useEffect, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 
 import { ChevronUpIcon } from '../../icons';
 
-export const ScrollToTop: VFC = () => {
+export const ScrollToTop: FC = () => {
   const [visible, setVisible] = useState(false);
 
   const scrollToTop = () => {

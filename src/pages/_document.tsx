@@ -4,9 +4,9 @@ import Script from 'next/script';
 import { GA_TRACKING_ID } from '../lib/gtag';
 
 export default class MyDocument extends Document {
-  render(): JSX.Element {
+  render() {
     return (
-      <Html>
+      <Html lang='ja'>
         <Head>
           <link rel='apple-touch-icon' sizes='180x180' href='/favicons/apple-touch-icon.png' />
           <link rel='icon' type='image/png' sizes='32x32' href='/favicons/favicon-32x32.png' />
@@ -16,28 +16,29 @@ export default class MyDocument extends Document {
           <meta name='msapplication-TileColor' content='#ffffff' />
           <meta name='msapplication-config' content='/favicons/browserconfig.xml' />
           <meta name='theme-color' content='#719885' />
-          {
-            <>
-              <Script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`} />
-              <Script
-                dangerouslySetInnerHTML={{
-                  __html: `
-                  window.dataLayer = window.dataLayer || [];
-                  function gtag(){dataLayer.push(arguments);}
-                  gtag('js', new Date());
-
-                  gtag('config', '${GA_TRACKING_ID}', {
-                    page_path: window.location.pathname,
-                  });
-                `,
-                }}
-              />
-            </>
-          }
         </Head>
         <body>
           <Main />
           <NextScript />
+          {GA_TRACKING_ID ? (
+            <>
+              <Script
+                async
+                src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`}
+                strategy='afterInteractive'
+              />
+              <Script id='google-analytics' strategy='afterInteractive'>
+                {`
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                  gtag('config', '${GA_TRACKING_ID}', {
+                    page_path: window.location.pathname,
+                  });
+                `}
+              </Script>
+            </>
+          ) : null}
         </body>
       </Html>
     );

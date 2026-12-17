@@ -1,86 +1,40 @@
-import { NextPage, GetServerSideProps } from 'next';
-import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import type { GetServerSideProps, NextPage } from 'next';
 
 import { ScrollToTop } from '../../components';
-import type { HotpepperResponse, SearchKey } from '../../interfaces';
+import { searchCafes } from '../../lib/cafes';
+import type { CafeSearchParams, CafeSearchResult } from '../../lib/cafes/types';
+import { parseSearchParams, serializeSearchParams } from '../../lib/cafes/search-params';
 import { Header, Footer, SearchResultContainer } from '../../layouts';
-import { convertQueryStringToJSON } from '../../lib/convert-querystring-to-json';
-import { search } from '../api/search';
 
-const SearchResult: NextPage<{ results: HotpepperResponse['results'] }> = ({ results }) => {
-  const router = useRouter();
-  const { query } = router.query;
-  const { start, largeArea, keyword, wifi, privateRoom, noSmoking, parking, pet, card, order } =
-    convertQueryStringToJSON(query as string);
-  const [searchParams, setSearchParams] = useState<Record<SearchKey, string>>({
-    start,
-    largeArea,
-    keyword,
-    wifi,
-    privateRoom,
-    noSmoking,
-    parking,
-    pet,
-    card,
-    order,
-  });
+interface SearchResultProps {
+  result: CafeSearchResult;
+  searchParams: CafeSearchParams;
+}
 
-  useEffect(() => {
-    const { query } = router.query;
-    const { start, largeArea, keyword, wifi, privateRoom, noSmoking, parking, pet, card, order } =
-      convertQueryStringToJSON(query as string);
-    setSearchParams({
-      start,
-      largeArea,
-      keyword,
-      wifi,
-      privateRoom,
-      noSmoking,
-      parking,
-      pet,
-      card,
-      order,
-    });
-  }, [router]);
-
-  return (
-    <>
-      <div className='dark:bg-dark dark:text-gray-300'>
-        <Header />
-        <div className='pt-32'>
-          <SearchResultContainer
-            results={results}
-            searchParams={searchParams}
-            setSearchParams={setSearchParams}
-          />
-        </div>
-        <div className='fixed right-3 sm:right-48 bottom-3'>
-          <ScrollToTop />
-        </div>
+const SearchResult: NextPage<SearchResultProps> = ({ result, searchParams }) => (
+  <>
+    <div className='dark:bg-dark dark:text-gray-300'>
+      <Header />
+      <div className='pt-32'>
+        <SearchResultContainer
+          key={serializeSearchParams(searchParams)}
+          initialResult={result}
+          searchParams={searchParams}
+        />
       </div>
-      <Footer />
-    </>
-  );
-};
+      <div className='fixed right-3 sm:right-48 bottom-3'>
+        <ScrollToTop />
+      </div>
+    </div>
+    <Footer />
+  </>
+);
 
-export const getServerSideProps: GetServerSideProps = async (context) => {
-  try {
-    const { query } = context.query;
-    const params = convertQueryStringToJSON(query as string);
-    const response = await search(params);
-    const hotpepperResponse: HotpepperResponse = await response.json();
-    const results = hotpepperResponse.results;
-
-    return {
-      props: {
-        results,
-      },
-    };
-  } catch (error) {
-    console.error(error);
-    throw error;
-  }
+export const getServerSideProps: GetServerSideProps<SearchResultProps> = async (context) => {
+  const query = typeof context.query.query === 'string' ? context.query.query : '';
+  const searchParams = parseSearchParams(query);
+  const result = await searchCafes(searchParams);
+  return { props: { result, searchParams } };
 };
 
 export default SearchResult;

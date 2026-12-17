@@ -1,42 +1,50 @@
 # Cafe Shares
 
-This is a cafe search web application that uses the [API of Hotpepper gourmet](https://webservice.recruit.co.jp/doc/hotpepper/).
+日本全国のカフェを検索できる Web アプリです。店舗データは現在ホットペッパーグルメ Web サービス API から取得しています。
 
-This project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+## 構成
 
-Cafe Shares
+- Next.js 16（Pages Router）/ React 19 / TypeScript 5 / Node.js 24
+- Tailwind CSS 4 / daisyUI 5
+- ホスティング: Vercel（旧 AWS Amplify Hosting から移行）
+- パッケージマネージャ: npm（`package-lock.json`）
 
-## Getting Started
+### 店舗データの取得層
 
-set up and run the development server:
+UI コンポーネントはデータ提供元のレスポンス形式に依存せず、自前の店舗型（`src/lib/cafes/types.ts` の `Cafe`）だけを使います。
+提供元固有の処理はサーバー側の provider（現在は `src/lib/cafes/hotpepper.ts`）に閉じており、提供元を差し替える場合は同じ型を返す provider を実装して `src/lib/cafes/index.ts` の再エクスポートを切り替えます。
+
+### 認証・投稿機能について
+
+認証・投稿・画像アップロード機能は初回リリースでは停止しています（`/auth/*` と `/posts` は停止中ページ、`/api/posts` は 410）。
+バックエンドの AppSync / Cognito ユーザープール / 画像用 S3 バケットとデータは削除せず保持しており、`amplify/` ディレクトリもバックエンド定義の記録として残しています。再開する場合は、Amplify JS の現行版（Next.js 16 未対応のため要確認）か、AppSync / Cognito を直接叩く実装を検討してください。
+
+## 環境変数
+
+`.env.example` を参照してください。
+
+| 変数 | 用途 | 公開範囲 |
+| --- | --- | --- |
+| `API_KEY` | ホットペッパーグルメAPIキー | サーバー専用。`NEXT_PUBLIC_` を付けない |
+| `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | Google Maps 表示 | ブラウザに公開される。GCP 側で HTTP リファラー制限（`cafe-shares.com` 等）を必ずかける |
+| `NEXT_PUBLIC_GOOGLE_ANALYTICS_ID` | Google Analytics 測定ID（任意） | ブラウザに公開される |
+
+## 開発
 
 ```bash
-docker-compose up
+npm install
+npm run dev
 ```
 
-Next.js App: [http://localhost:8000](http://localhost:8000)
+検証:
 
-Storybook: [http://localhost:6006](http://localhost:6006)
+```bash
+npm run build
+npm run type-check
+npm test
+npm run lint
+```
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## デプロイ
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:8000/api/*](http://localhost:8000/api/*). This endpoint can be edited in `pages/api/*.ts`.
-
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on AWS Amplify
-
-[Deploy and host a hybrid app (SSG and SSR)](https://docs.amplify.aws/guides/hosting/nextjs/q/platform/js/#deploy-and-host-a-hybrid-app-ssg-and-ssr)
-
-## AWS Architecture
-
-<img width="1132" alt="cafe-shares-aws-architecture" src="https://user-images.githubusercontent.com/26560390/138563377-9a99472a-d043-4c18-9d28-6b4364483105.png">
+Vercel にリポジトリを接続し、上記の環境変数を設定してください。ドメイン（cafe-shares.com）の向き先変更は別途行います。

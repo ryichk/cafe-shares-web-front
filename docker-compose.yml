@@ -1,19 +1,10 @@
-version: '3'
-
 services:
   client:
     build: .
     volumes:
       - .:/web-front
-    command: yarn dev
+      - /web-front/node_modules
+    command: npm run dev
     ports:
       - 8000:3000
     container_name: cafe-shares-web-front
-  storybook:
-    build: .
-    volumes:
-      - .:/web-front
-    command: yarn storybook
-    ports:
-      - 6006:6006
-    container_name: cafe-shares-storybook

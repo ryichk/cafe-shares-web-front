@@ -1,2 +1,3 @@
-export { AlertContext } from './AlertContext';
-export { AuthContext } from './AuthContext';
+// 認証・投稿機能は初回リリースでは停止しているため、このモジュールは空になっている。
+// 旧実装は git 履歴を参照。AppSync / Cognito / S3 のバックエンドリソースとデータは保持している。
+export {};

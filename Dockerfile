@@ -1,7 +1,6 @@
-FROM node:15.14-alpine
+FROM node:24-alpine
 WORKDIR /web-front
-COPY . /web-front
-
-RUN yarn
-
-CMD ["yarn", "dev"]
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+CMD ["npm", "run", "dev"]
