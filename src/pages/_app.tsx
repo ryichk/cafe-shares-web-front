@@ -35,7 +35,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
         <meta property='og:title' content={SITE_TITLE} />
         <meta property='og:description' content={SITE_DESCRIPTION} />
         <meta property='og:url' content={SITE_URL} />
-        <meta property='og:image' content={`${SITE_URL}/cafe-shares.png`} />
+        <meta property='og:image' content={`${SITE_URL}/ogp.svg`} />
         <meta name='twitter:card' content='summary_large_image' />
         <meta name='twitter:site' content='@ryichk_dev' />
       </Head>

@@ -7,10 +7,10 @@ import { Header, Footer } from '../layouts';
 export const SuspendedPage: React.FC<{ title: string }> = ({ title }) => (
   <>
     <Header />
-    <div className='pt-32 dark:bg-dark dark:text-gray-300'>
+    <div>
       <div className='m-auto max-w-3xl mt-5 p-5 sm:p-14'>
-        <h1 className='text-2xl sm:text-3xl font-bold'>{title}</h1>
-        <p className='mt-5'>この機能は現在停止中です。</p>
+        <h1 className='text-2xl sm:text-3xl font-bold text-ink'>{title}</h1>
+        <p className='mt-5 text-muted'>この機能は現在停止中です。</p>
       </div>
     </div>
     <Footer />

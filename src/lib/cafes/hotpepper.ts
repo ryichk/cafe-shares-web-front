@@ -64,6 +64,13 @@ interface HotpepperResponse {
   };
 }
 
+const yesNo = (value: string): boolean | null => {
+  if (!value) return null;
+  if (value.includes('あり') || value.includes('可') || value.includes('禁煙')) return true;
+  if (value.includes('なし') || value.includes('不可')) return false;
+  return null;
+};
+
 export const mapHotpepperShop = (shop: HotpepperShop): Cafe => ({
   id: String(shop.id),
   name: shop.name,
@@ -78,6 +85,15 @@ export const mapHotpepperShop = (shop: HotpepperShop): Cafe => ({
   latitude: Number(shop.lat),
   longitude: Number(shop.lng),
   externalUrl: shop.urls.pc,
+  budgetLabel: shop.budget?.average ?? '',
+  attributes: {
+    wifi: yesNo(shop.wifi),
+    privateRoom: yesNo(shop.private_room),
+    nonSmoking: yesNo(shop.non_smoking),
+    parking: yesNo(shop.parking),
+    petAllowed: yesNo(shop.pet),
+    cardAccepted: yesNo(shop.card),
+  },
   details: [
     { label: 'アクセス', value: shop.access },
     { label: '住所', value: shop.address },

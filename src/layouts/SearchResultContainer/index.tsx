@@ -2,6 +2,8 @@ import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import hotpepperImg from '../../assets/images/hotpepper-s.gif';
+import { CafeMap } from '../../components/CafeMap';
+import { CafeSkeleton } from '../../components/CafeSkeleton';
 import { CardList } from '../../components';
 import type { Cafe, CafeSearchParams, CafeSearchResult } from '../../lib/cafes/types';
 import { serializeSearchParams } from '../../lib/cafes/search-params';
@@ -17,10 +19,9 @@ export const SearchResultContainer: React.FC<SearchResultContainerProps> = ({
 }) => {
   const [cafes, setCafes] = useState<Array<Cafe>>(initialResult.cafes);
   const [totalCount] = useState(initialResult.totalCount);
-  const [nextStart, setNextStart] = useState(
-    initialResult.start + initialResult.returnedCount,
-  );
+  const [nextStart, setNextStart] = useState(initialResult.start + initialResult.returnedCount);
   const [loading, setLoading] = useState(false);
+  const [view, setView] = useState<'list' | 'map'>('list');
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const loadingRef = useRef(false);
 
@@ -48,38 +49,77 @@ export const SearchResultContainer: React.FC<SearchResultContainerProps> = ({
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
-    if (!sentinel || !hasMore) return;
+    if (!sentinel || !hasMore || view !== 'list') return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting) {
-          void loadMore();
-        }
+        if (entries[0].isIntersecting) void loadMore();
       },
       { rootMargin: '0px', threshold: 0 },
     );
     observer.observe(sentinel);
     return () => observer.disconnect();
-  }, [hasMore, loadMore]);
+  }, [hasMore, loadMore, view]);
 
   return (
-    <div className='container max-w-full mx-auto py-7'>
-      <div className='flex max-w-md m-auto mb-5 text-gray-600'>
-        <span className='m-auto'>{totalCount.toLocaleString()} cafes</span>
-        <div className='m-auto'>
+    <section className='mx-auto max-w-6xl px-4 py-6'>
+      <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
+        <p className='text-sm text-muted'>
+          <span className='font-bold text-ink'>{totalCount.toLocaleString()}</span> 件のカフェ
+        </p>
+        <div className='flex items-center gap-3'>
           <Image src={hotpepperImg} alt='Powered by ホットペッパーグルメ Webサービス' />
+          <div className='join' role='group' aria-label='表示切り替え'>
+            <button
+              type='button'
+              aria-pressed={view === 'list'}
+              onClick={() => setView('list')}
+              className={
+                view === 'list'
+                  ? 'btn btn-sm join-item border-brand-strong bg-brand-strong text-on-brand'
+                  : 'btn btn-sm join-item border-line bg-surface text-ink'
+              }
+            >
+              一覧
+            </button>
+            <button
+              type='button'
+              aria-pressed={view === 'map'}
+              onClick={() => setView('map')}
+              className={
+                view === 'map'
+                  ? 'btn btn-sm join-item border-brand-strong bg-brand-strong text-on-brand'
+                  : 'btn btn-sm join-item border-line bg-surface text-ink'
+              }
+            >
+              地図
+            </button>
+          </div>
         </div>
       </div>
-      <div className='flex flex-wrap lg:flex-row sm:flex-col sm:justify-center'>
-        {initialResult.unavailable ? (
-          <p className='m-10'>現在、店舗情報を取得できません。時間をおいて再度お試しください。</p>
-        ) : totalCount === 0 ? (
-          <p className='m-10'>お探しの条件では検索結果がヒットしませんでした。</p>
-        ) : (
+
+      {initialResult.unavailable ? (
+        <div className='rounded-card border border-line bg-surface-muted p-6 text-center'>
+          <p className='font-bold text-ink'>現在、店舗情報を取得できません</p>
+          <p className='mt-1 text-sm text-muted'>時間をおいて再度お試しください。</p>
+        </div>
+      ) : totalCount === 0 ? (
+        <div className='rounded-card border border-line bg-surface-muted p-6 text-center'>
+          <p className='font-bold text-ink'>条件に合うカフェが見つかりませんでした</p>
+          <p className='mt-1 text-sm text-muted'>エリアや条件を変えてお試しください。</p>
+        </div>
+      ) : view === 'map' ? (
+        <CafeMap cafes={cafes} />
+      ) : (
+        <>
           <CardList cafes={cafes} />
-        )}
-      </div>
-      {loading ? <p className='text-center text-gray-500'>Loading...</p> : null}
-      {hasMore ? <div ref={sentinelRef} /> : null}
-    </div>
+          {loading ? (
+            <div className='mt-4'>
+              <CafeSkeleton />
+            </div>
+          ) : null}
+          {hasMore ? <div ref={sentinelRef} /> : null}
+        </>
+      )}
+    </section>
   );
 };
