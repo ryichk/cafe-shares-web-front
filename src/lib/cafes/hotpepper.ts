@@ -66,8 +66,11 @@ interface HotpepperResponse {
 
 const yesNo = (value: string): boolean | null => {
   if (!value) return null;
+  // 「不可」は「可」を含むため、否定を先に判定する。
+  if (value.includes('不可') || value.includes('なし')) return false;
+  // non_smoking の「喫煙可」は禁煙ではない。
+  if (value.includes('喫煙可') && !value.includes('禁煙')) return false;
   if (value.includes('あり') || value.includes('可') || value.includes('禁煙')) return true;
-  if (value.includes('なし') || value.includes('不可')) return false;
   return null;
 };
 

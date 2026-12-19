@@ -51,6 +51,12 @@ describe('hotpepper provider mapping', () => {
     expect(cafe.externalUrl).toContain('hotpepper.jp');
     expect(cafe.details.some((d) => d.label === 'Wifi' && d.value === 'あり')).toBe(true);
     expect(cafe).not.toHaveProperty('large_area');
+    // 「不可」は「可」を含むが、ペット可バッジを出してはいけない。
+    expect(cafe.attributes.petAllowed).toBe(false);
+    expect(cafe.attributes.wifi).toBe(true);
+    expect(cafe.attributes.privateRoom).toBe(false);
+    expect(cafe.attributes.cardAccepted).toBe(true);
+    expect(cafe.attributes.nonSmoking).toBe(true);
   });
 });
 
