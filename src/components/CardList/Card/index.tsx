@@ -5,6 +5,7 @@ import { LocationIcon } from '../../../icons';
 import type { Cafe } from '../../../lib/cafes/types';
 import { ATTRIBUTE_LABELS, AttributeIcon, type AttributeKey } from '../../AttributeIcon';
 import { CafePhoto } from '../../CafePhoto';
+import { OpenNowBadge } from '../../OpenNowBadge';
 
 const BADGE_KEYS: Array<AttributeKey> = [
   'wifi',
@@ -20,9 +21,11 @@ export const AttributeBadges: React.FC<{ cafe: Cafe; size?: 'sm' | 'md' }> = ({
   size = 'sm',
 }) => {
   const active = BADGE_KEYS.filter((key) => cafe.attributes[key]);
-  if (active.length === 0) return null;
   return (
-    <ul className='flex flex-wrap gap-1.5' aria-label='属性'>
+    <ul className='flex flex-wrap gap-1.5 empty:hidden' aria-label='属性'>
+      <li className='contents'>
+        <OpenNowBadge openingHours={cafe.openingHours} closedDays={cafe.closedDays} size={size} />
+      </li>
       {active.map((key) => (
         <li
           key={key}
