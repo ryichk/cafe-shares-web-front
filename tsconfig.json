@@ -36,13 +36,6 @@
   "exclude": [
     "node_modules",
     ".next",
-    "src/**/*.stories.tsx",
-    "src/stories",
-    "cypress",
-    "amplify",
-    "src/API.ts",
-    "src/graphql",
-    "src/hooks",
-    "src/components/PostCard"
+    "amplify"
   ]
 }
