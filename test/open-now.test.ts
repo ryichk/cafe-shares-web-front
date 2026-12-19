@@ -56,6 +56,35 @@ describe('judgeOpenStatus', () => {
     expect(judgeOpenStatus(hours, 'なし', 1, at(18))).toBe('open');
   });
 
+  test('2部制: L.O.括弧の後の夜の時間帯', () => {
+    const hours =
+      '月～木: 11:30～16:30 （料理L.O. 16:00 ドリンクL.O. 16:00）17:30～22:00 （料理L.O. 21:30 ドリンクL.O. 21:30）金: 11:30～16:30 （料理L.O. 16:00）17:30～23:00';
+    expect(judgeOpenStatus(hours, 'なし', 1, at(12))).toBe('open');
+    expect(judgeOpenStatus(hours, 'なし', 1, at(17))).toBe('closed');
+    expect(judgeOpenStatus(hours, 'なし', 1, at(19))).toBe('open');
+    expect(judgeOpenStatus(hours, 'なし', 5, at(22, 30))).toBe('open');
+  });
+
+  test('2部制: 区切りなしで連結された時間帯', () => {
+    const hours = '月～金: 07:00～17:2917:30～23:00 （料理L.O. 22:00）';
+    expect(judgeOpenStatus(hours, 'なし', 1, at(19))).toBe('open');
+  });
+
+  test('祝日だけの区分は毎日営業扱いにしない', () => {
+    const hours = '月～金: 11:00～15:00祝日: 11:00～22:00';
+    // 平日夜は祝日なら営業している可能性があるため判定しない
+    expect(judgeOpenStatus(hours, 'なし', 1, at(19))).toBeNull();
+    expect(judgeOpenStatus(hours, 'なし', 1, at(12))).toBe('open');
+    // 土曜は祝日区分しかないため判定しない
+    expect(judgeOpenStatus(hours, 'なし', 6, at(12))).toBeNull();
+  });
+
+  test('定休日は営業時間表記に曜日が含まれていても営業時間外', () => {
+    const hours = '月～日: 11:00～22:00';
+    expect(judgeOpenStatus(hours, '火', 2, at(12))).toBe('closed');
+    expect(judgeOpenStatus(hours, '火', 1, at(12))).toBe('open');
+  });
+
   test('曜日指定なしは毎日営業', () => {
     expect(judgeOpenStatus('10:00-22:00（サンプル）', 'なし', 0, at(12))).toBe('open');
     expect(judgeOpenStatus('10:00-22:00（サンプル）', 'なし', 0, at(23))).toBe('closed');

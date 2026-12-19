@@ -34,7 +34,7 @@ const DAY_TOKEN = '(?:祝前日|祝日|[月火水木金土日])';
 const SEGMENT_RE = new RegExp(
   `(${DAY_TOKEN}(?:\\s*[～~]\\s*${DAY_TOKEN}|\\s*[、・]\\s*${DAY_TOKEN})*)\\s*[:：]\\s*` +
     '(\\d{1,2}):(\\d{2})\\s*[～~\\-−–]\\s*(翌)?(\\d{1,2}):(\\d{2})' +
-    '((?:\\s*[、／/]\\s*\\d{1,2}:\\d{2}\\s*[～~\\-−–]\\s*(?:翌)?\\d{1,2}:\\d{2})*)',
+    '((?:\\s*[、／/]?\\s*\\d{1,2}:\\d{2}\\s*[～~\\-−–]\\s*(?:翌)?\\d{1,2}:\\d{2})*)',
   'g',
 );
 const RANGE_RE = /(\d{1,2}):(\d{2})\s*[～~\-−–]\s*(翌)?(\d{1,2}):(\d{2})/g;
@@ -99,8 +99,11 @@ export const parseOpeningHours = (text: string): Array<Interval> => {
   if (text.includes('24時間')) {
     return [{ days: [], holiday: false, dayBeforeHoliday: false, start: 0, end: 1440 }];
   }
+  // 「11:30～16:30 （料理L.O. 16:00）17:30～22:00」の2部制で夜の時間帯を
+  // 取りこぼさないよう、L.O.等の括弧書きを先に除去する
+  const cleaned = text.replace(/（[^）]*）/g, ' ');
   const intervals: Array<Interval> = [];
-  for (const match of text.matchAll(SEGMENT_RE)) {
+  for (const match of cleaned.matchAll(SEGMENT_RE)) {
     const { days, holiday, dayBeforeHoliday } = parseDays(match[1]);
     intervals.push(
       makeInterval(days, holiday, dayBeforeHoliday, match[2], match[3], match[4], match[5], match[6]),
@@ -114,7 +117,7 @@ export const parseOpeningHours = (text: string): Array<Interval> => {
   }
   if (intervals.length === 0) {
     // 曜日指定なしの「10:00-22:00」形式は毎日営業とみなす
-    const plain = text.match(PLAIN_RANGE_RE);
+    const plain = cleaned.match(PLAIN_RANGE_RE);
     if (plain) {
       intervals.push(makeInterval([], false, false, plain[1], plain[2], plain[3], plain[4], plain[5]));
     }
@@ -146,25 +149,31 @@ export const judgeOpenStatus = (
   if (intervals.length === 0) return null;
 
   const appliesOn = (interval: Interval, day: number): boolean =>
-    interval.days.length === 0 || interval.days.includes(day);
+    // 曜日が空でも祝日・祝前日だけの区分は毎日営業ではない
+    (interval.days.length === 0 && !interval.holiday && !interval.dayBeforeHoliday) ||
+    interval.days.includes(day);
 
-  // 当日の時間帯、または前日から深夜跨ぎで続いている時間帯に入っていれば営業中
   const yesterday = (weekday + 6) % 7;
+  const closedWeekdays = parseClosedDays(closedDays);
+  // 前日から深夜跨ぎで続いている時間帯は、今日が定休日でも営業中
   for (const interval of intervals) {
-    if (appliesOn(interval, weekday) && minutes >= interval.start && minutes < interval.end) {
-      return 'open';
-    }
     if (
       appliesOn(interval, yesterday) &&
+      !closedWeekdays.includes(yesterday) &&
       minutes + 1440 >= interval.start &&
       minutes + 1440 < interval.end
     ) {
       return 'open';
     }
   }
-
-  // 定休日が曜日で明示されていれば営業時間外と断定できる
-  if (parseClosedDays(closedDays).includes(weekday)) return 'closed';
+  // 定休日が曜日で明示されていれば、営業時間表記にその曜日が含まれていても営業時間外
+  if (closedWeekdays.includes(weekday)) return 'closed';
+  // 当日の時間帯に入っていれば営業中
+  for (const interval of intervals) {
+    if (appliesOn(interval, weekday) && minutes >= interval.start && minutes < interval.end) {
+      return 'open';
+    }
+  }
 
   // 祝日・祝前日区分の時間帯に入っている場合は、今日が祝日か分からないため判定しない
   for (const interval of intervals) {
