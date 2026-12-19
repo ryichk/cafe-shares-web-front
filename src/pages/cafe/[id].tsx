@@ -109,7 +109,7 @@ const CafePage: NextPage<{ cafe: Cafe | null }> = ({ cafe }) => {
               .map(({ label, value }) => (
                 <div className='flex gap-4 py-3 first:pt-0 last:pb-0' key={label}>
                   <dt className='w-28 shrink-0 text-sm font-bold text-muted sm:w-36'>{label}</dt>
-                  <dd className='text-sm leading-relaxed text-ink sm:text-base'>{value}</dd>
+                  <dd className='min-w-0 break-words text-sm leading-relaxed text-ink sm:text-base'>{value}</dd>
                 </div>
               ))}
           </dl>
