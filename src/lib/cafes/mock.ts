@@ -20,6 +20,8 @@ const mockCafes: Array<Cafe> = [
     externalUrl: 'https://www.hotpepper.jp/',
     budgetLabel: '1000円',
     attributes: { wifi: true, privateRoom: false, nonSmoking: true, parking: false, petAllowed: false, cardAccepted: true },
+    openingHours: '10:00-22:00（サンプル）',
+    closedDays: 'なし',
     details: [
       { label: 'アクセス', value: '恵比寿駅から徒歩5分（サンプル）' },
       { label: '営業時間', value: '10:00-22:00（サンプル）' },
@@ -41,6 +43,8 @@ const mockCafes: Array<Cafe> = [
     externalUrl: 'https://www.hotpepper.jp/',
     budgetLabel: '1500円',
     attributes: { wifi: true, privateRoom: true, nonSmoking: true, parking: false, petAllowed: false, cardAccepted: true },
+    openingHours: '9:00-23:00（サンプル）',
+    closedDays: 'なし',
     details: [
       { label: 'アクセス', value: '渋谷駅から徒歩3分（サンプル）' },
       { label: '営業時間', value: '9:00-23:00（サンプル）' },
@@ -61,6 +65,8 @@ const mockCafes: Array<Cafe> = [
     externalUrl: 'https://www.hotpepper.jp/',
     budgetLabel: '1200円',
     attributes: { wifi: false, privateRoom: false, nonSmoking: false, parking: true, petAllowed: true, cardAccepted: false },
+    openingHours: '',
+    closedDays: '',
     details: [
       { label: 'アクセス', value: '新宿駅から徒歩7分（サンプル）' },
       { label: 'ペット', value: '可' },
@@ -80,6 +86,8 @@ const mockCafes: Array<Cafe> = [
     externalUrl: 'https://www.hotpepper.jp/',
     budgetLabel: '1800円',
     attributes: { wifi: true, privateRoom: false, nonSmoking: true, parking: false, petAllowed: true, cardAccepted: true },
+    openingHours: '11:00-21:00（サンプル）',
+    closedDays: 'なし',
     details: [
       { label: 'アクセス', value: '中目黒駅から徒歩4分（サンプル）' },
       { label: '営業時間', value: '11:00-21:00（サンプル）' },
@@ -101,6 +109,8 @@ const mockCafes: Array<Cafe> = [
     externalUrl: 'https://www.hotpepper.jp/',
     budgetLabel: '2000円',
     attributes: { wifi: true, privateRoom: true, nonSmoking: true, parking: true, petAllowed: false, cardAccepted: true },
+    openingHours: '10:00-23:00（サンプル）',
+    closedDays: 'なし',
     details: [
       { label: 'アクセス', value: '池袋駅から徒歩6分（サンプル）' },
       { label: '営業時間', value: '10:00-23:00（サンプル）' },
@@ -122,6 +132,8 @@ const mockCafes: Array<Cafe> = [
     externalUrl: 'https://www.hotpepper.jp/',
     budgetLabel: '900円',
     attributes: { wifi: false, privateRoom: false, nonSmoking: true, parking: false, petAllowed: false, cardAccepted: false },
+    openingHours: '9:00-19:00（サンプル）',
+    closedDays: 'なし',
     details: [
       { label: 'アクセス', value: '吉祥寺駅から徒歩8分（サンプル）' },
       { label: '営業時間', value: '9:00-19:00（サンプル）' },

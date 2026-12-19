@@ -89,6 +89,8 @@ export const mapHotpepperShop = (shop: HotpepperShop): Cafe => ({
   longitude: Number(shop.lng),
   externalUrl: shop.urls.pc,
   budgetLabel: shop.budget?.average ?? '',
+  openingHours: shop.open ?? '',
+  closedDays: shop.close ?? '',
   attributes: {
     wifi: yesNo(shop.wifi),
     privateRoom: yesNo(shop.private_room),

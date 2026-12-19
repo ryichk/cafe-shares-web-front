@@ -27,6 +27,10 @@ export interface Cafe {
     petAllowed: boolean | null;
     cardAccepted: boolean | null;
   };
+  /** 営業時間の表示テキスト（自由形式）。営業中判定にも使う。不明な場合は空文字 */
+  openingHours: string;
+  /** 定休日の表示テキスト（自由形式）。不明な場合は空文字 */
+  closedDays: string;
   /** 詳細ページの項目表。ラベルも含めて provider 側で組み立てる */
   details: Array<{ label: string; value: string }>;
 }
