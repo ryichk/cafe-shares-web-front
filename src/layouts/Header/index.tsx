@@ -36,6 +36,9 @@ export const Header: React.FC = () => {
           <span className='hidden sm:inline'>{isDark ? 'ライト' : 'ダーク'}</span>
         </button>
       </div>
+      <p className='border-t border-line px-4 py-1 text-center text-[11px] text-ink/60'>
+        #アフィリエイト広告
+      </p>
     </header>
   );
 };

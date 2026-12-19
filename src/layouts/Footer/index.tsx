@@ -30,6 +30,8 @@ export const Footer: React.FC = () => (
             </span>
           </p>
           <p className='text-xs leading-relaxed text-[#f4f1de]/70'>
+            当サイトはアフィリエイト広告を利用しています。
+            <br />
             店舗情報はデータ提供元の表示に基づきます。
             <br />
             営業時間・空席状況等は店舗へご確認ください。

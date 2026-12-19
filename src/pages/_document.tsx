@@ -16,6 +16,9 @@ export default class MyDocument extends Document {
           <meta name='msapplication-TileColor' content='#ffffff' />
           <meta name='msapplication-config' content='/favicons/browserconfig.xml' />
           <meta name='theme-color' content='#2F5D46' />
+          {/* バリューコマース LinkSwitch: 提携リンクを自動変換する */}
+          <script dangerouslySetInnerHTML={{ __html: 'var vc_pid = "892780810";' }} />
+          <script async src='//aml.valuecommerce.com/vcdal.js' />
         </Head>
         <body>
           <Main />
