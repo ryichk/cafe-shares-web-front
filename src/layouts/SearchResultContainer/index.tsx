@@ -6,6 +6,7 @@ import { CafeSkeleton } from '../../components/CafeSkeleton';
 import { CardList } from '../../components';
 import type { Cafe, CafeSearchParams, CafeSearchResult } from '../../lib/cafes/types';
 import { serializeSearchParams } from '../../lib/cafes/search-params';
+import { filterOpenNow } from '../../lib/open-now';
 
 export interface SearchResultContainerProps {
   initialResult: CafeSearchResult;
@@ -21,6 +22,18 @@ export const SearchResultContainer: React.FC<SearchResultContainerProps> = ({
   const [nextStart, setNextStart] = useState(initialResult.start + initialResult.returnedCount);
   const [loading, setLoading] = useState(false);
   const [view, setView] = useState<'list' | 'map'>('list');
+  // 営業中判定はクライアント側で日本時間を使って行う（バッジと同じ理由）。
+  // 判定前（now=null）は絞り込み前の店舗を一瞬見せないようスケルトンを出す。
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    if (!searchParams.openNow) return;
+    const update = () => setNow(new Date());
+    update();
+    const timer = setInterval(update, 60_000);
+    return () => clearInterval(timer);
+  }, [searchParams.openNow]);
+  const visibleCafes =
+    searchParams.openNow && now ? filterOpenNow(cafes, now) : cafes;
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const loadingRef = useRef(false);
 
@@ -64,10 +77,22 @@ export const SearchResultContainer: React.FC<SearchResultContainerProps> = ({
       {/* 件数と表示切り替えはスクロール追従。クレジット表示はフッターに置く */}
       <div className='sticky top-[3.75rem] z-30 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface/90 px-4 py-2.5 shadow-sm backdrop-blur'>
         <p className='text-sm text-muted' aria-live='polite'>
-          <span className='text-lg font-bold text-brand-strong'>
-            {totalCount.toLocaleString()}
-          </span>{' '}
-          件のカフェ
+          {searchParams.openNow ? (
+            <>
+              <span className='text-lg font-bold text-brand-strong'>
+                {visibleCafes.length.toLocaleString()}
+              </span>{' '}
+              件が営業中
+              <span className='ml-1 text-xs'>（全{totalCount.toLocaleString()}件中、判定できない店舗は除く）</span>
+            </>
+          ) : (
+            <>
+              <span className='text-lg font-bold text-brand-strong'>
+                {totalCount.toLocaleString()}
+              </span>{' '}
+              件のカフェ
+            </>
+          )}
         </p>
         <div
           className='flex rounded-full border border-line bg-surface-muted p-1'
@@ -127,11 +152,20 @@ export const SearchResultContainer: React.FC<SearchResultContainerProps> = ({
             条件をリセットして探す
           </Link>
         </div>
+      ) : searchParams.openNow && !now ? (
+        <CafeSkeleton />
       ) : view === 'map' ? (
-        <CafeMap cafes={cafes} />
+        <CafeMap cafes={visibleCafes} />
+      ) : visibleCafes.length === 0 && !hasMore && !loading ? (
+        <div className='rounded-3xl border border-dashed border-line bg-surface-muted px-6 py-12 text-center'>
+          <p className='text-lg font-bold text-ink'>いま営業中のカフェが見つかりませんでした</p>
+          <p className='mt-2 text-sm text-muted'>
+            営業時間を判定できない店舗は表示していません。「営業中」条件を外すと全店舗が見られます。
+          </p>
+        </div>
       ) : (
         <>
-          <CardList cafes={cafes} />
+          <CardList cafes={visibleCafes} />
           {loading ? (
             <div className='mt-5' aria-label='読み込み中'>
               <CafeSkeleton />

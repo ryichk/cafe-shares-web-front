@@ -218,3 +218,13 @@ export const currentOpenStatus = (
   if (weekday < 0) return null;
   return judgeOpenStatus(openingHours, closedDays, weekday, minutes);
 };
+
+/**
+ * 「営業中だけ表示」絞り込み。
+ * 営業中と判定できた店舗だけを残し、営業時間外・判定不能の店舗は除外する。
+ */
+export const filterOpenNow = <T extends { openingHours: string; closedDays: string }>(
+  cafes: Array<T>,
+  date: Date = new Date(),
+): Array<T> =>
+  cafes.filter((cafe) => currentOpenStatus(cafe.openingHours, cafe.closedDays, date) === 'open');

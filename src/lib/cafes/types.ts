@@ -49,6 +49,8 @@ export interface CafeSearchParams {
   parking: boolean;
   petAllowed: boolean;
   cardAccepted: boolean;
+  /** 営業中だけ表示（クライアント側で判定して絞り込む） */
+  openNow: boolean;
   sortOrder: CafeSortOrder;
 }
 

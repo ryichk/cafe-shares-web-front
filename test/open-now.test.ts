@@ -1,4 +1,9 @@
-import { judgeOpenStatus, parseClosedDays, parseOpeningHours } from '../src/lib/open-now';
+import {
+  filterOpenNow,
+  judgeOpenStatus,
+  parseClosedDays,
+  parseOpeningHours,
+} from '../src/lib/open-now';
 
 // 曜日: 0=日, 1=月, 2=火, 3=水, 4=木, 5=金, 6=土
 const at = (hour: number, minute = 0): number => hour * 60 + minute;
@@ -115,5 +120,27 @@ describe('parse helpers', () => {
     expect(parseClosedDays('なし')).toEqual([]);
     expect(parseClosedDays('不定休（年末年始お休みあり）')).toEqual([]);
     expect(parseClosedDays('年末年始（12/31～1/1）はお休みです。')).toEqual([]);
+  });
+});
+
+describe('filterOpenNow', () => {
+  // 2026-12-21（月）12:00 JST = 03:00 UTC
+  const mondayNoonJst = new Date('2026-12-21T03:00:00Z');
+  const cafes = [
+    { id: 'open', openingHours: '月～日: 11:00～22:00', closedDays: 'なし' },
+    { id: 'closed', openingHours: '月～日: 17:00～23:00', closedDays: 'なし' },
+    { id: 'unknown', openingHours: '', closedDays: '' },
+    { id: 'holiday-only', openingHours: '祝日: 11:00～22:00', closedDays: 'なし' },
+    { id: 'closed-day', openingHours: '月～日: 11:00～22:00', closedDays: '月' },
+  ];
+
+  test('営業中と判定できた店舗だけ残し、営業時間外・判定不能・定休日は除外する', () => {
+    expect(filterOpenNow(cafes, mondayNoonJst).map((cafe) => cafe.id)).toEqual(['open']);
+  });
+
+  test('営業中の店舗がなければ空になる', () => {
+    // 2026-12-21（月）04:00 JST = 前日19:00 UTC
+    const mondayEarlyJst = new Date('2026-12-20T19:00:00Z');
+    expect(filterOpenNow(cafes, mondayEarlyJst)).toEqual([]);
   });
 });
