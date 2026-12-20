@@ -11,6 +11,9 @@
     <loc>https://cafe-shares.com/area/ebisu/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/ebisu/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/ebisu/private-room</loc>
   </url>
   <url>
@@ -24,6 +27,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/shibuya/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/shibuya/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/shibuya/private-room</loc>
@@ -41,6 +47,9 @@
     <loc>https://cafe-shares.com/area/shinjuku/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/shinjuku/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/shinjuku/private-room</loc>
   </url>
   <url>
@@ -54,6 +63,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/ikebukuro/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/ikebukuro/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/ikebukuro/private-room</loc>
@@ -71,6 +83,9 @@
     <loc>https://cafe-shares.com/area/ginza/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/ginza/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/ginza/private-room</loc>
   </url>
   <url>
@@ -84,6 +99,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/tokyo/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/tokyo/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/tokyo/private-room</loc>
@@ -101,6 +119,9 @@
     <loc>https://cafe-shares.com/area/shinagawa/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/shinagawa/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/shinagawa/private-room</loc>
   </url>
   <url>
@@ -114,6 +135,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/ueno/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/ueno/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/ueno/private-room</loc>
@@ -131,6 +155,9 @@
     <loc>https://cafe-shares.com/area/asakusa/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/asakusa/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/asakusa/private-room</loc>
   </url>
   <url>
@@ -144,6 +171,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/kichijoji/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/kichijoji/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/kichijoji/private-room</loc>
@@ -161,6 +191,9 @@
     <loc>https://cafe-shares.com/area/shimokitazawa/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/shimokitazawa/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/shimokitazawa/private-room</loc>
   </url>
   <url>
@@ -174,6 +207,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/nakameguro/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/nakameguro/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/nakameguro/private-room</loc>
@@ -191,6 +227,9 @@
     <loc>https://cafe-shares.com/area/daikanyama/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/daikanyama/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/daikanyama/private-room</loc>
   </url>
   <url>
@@ -204,6 +243,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/jiyugaoka/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/jiyugaoka/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/jiyugaoka/private-room</loc>
@@ -221,6 +263,9 @@
     <loc>https://cafe-shares.com/area/koenji/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/koenji/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/koenji/private-room</loc>
   </url>
   <url>
@@ -234,6 +279,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/nakano/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/nakano/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/nakano/private-room</loc>
@@ -251,6 +299,9 @@
     <loc>https://cafe-shares.com/area/akihabara/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/akihabara/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/akihabara/private-room</loc>
   </url>
   <url>
@@ -264,6 +315,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/roppongi/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/roppongi/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/roppongi/private-room</loc>
@@ -281,6 +335,9 @@
     <loc>https://cafe-shares.com/area/harajuku/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/harajuku/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/harajuku/private-room</loc>
   </url>
   <url>
@@ -294,6 +351,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/kagurazaka/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/kagurazaka/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/kagurazaka/private-room</loc>
@@ -311,6 +371,9 @@
     <loc>https://cafe-shares.com/area/umeda/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/umeda/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/umeda/private-room</loc>
   </url>
   <url>
@@ -324,6 +387,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/namba/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/namba/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/namba/private-room</loc>
@@ -341,6 +407,9 @@
     <loc>https://cafe-shares.com/area/shinsaibashi/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/shinsaibashi/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/shinsaibashi/private-room</loc>
   </url>
   <url>
@@ -354,6 +423,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/tennoji/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/tennoji/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/tennoji/private-room</loc>
@@ -371,6 +443,9 @@
     <loc>https://cafe-shares.com/area/kyobashi-osaka/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/kyobashi-osaka/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/kyobashi-osaka/private-room</loc>
   </url>
   <url>
@@ -384,6 +459,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/horie/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/horie/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/horie/private-room</loc>
@@ -401,6 +479,9 @@
     <loc>https://cafe-shares.com/area/nagoya-station/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/nagoya-station/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/nagoya-station/private-room</loc>
   </url>
   <url>
@@ -414,6 +495,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/sakae/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/sakae/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/sakae/private-room</loc>
@@ -431,6 +515,9 @@
     <loc>https://cafe-shares.com/area/osu/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/osu/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/osu/private-room</loc>
   </url>
   <url>
@@ -444,6 +531,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/tenjin/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/tenjin/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/tenjin/private-room</loc>
@@ -461,6 +551,9 @@
     <loc>https://cafe-shares.com/area/hakata/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/hakata/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/hakata/private-room</loc>
   </url>
   <url>
@@ -474,6 +567,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/daimyo/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/daimyo/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/daimyo/private-room</loc>
@@ -491,6 +587,9 @@
     <loc>https://cafe-shares.com/area/yakuin/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/yakuin/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/yakuin/private-room</loc>
   </url>
   <url>
@@ -504,6 +603,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/kawaramachi/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/kawaramachi/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/kawaramachi/private-room</loc>
@@ -521,6 +623,9 @@
     <loc>https://cafe-shares.com/area/karasuma/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/karasuma/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/karasuma/private-room</loc>
   </url>
   <url>
@@ -534,6 +639,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/gion/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/gion/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/gion/private-room</loc>
@@ -551,6 +659,9 @@
     <loc>https://cafe-shares.com/area/arashiyama/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/arashiyama/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/arashiyama/private-room</loc>
   </url>
   <url>
@@ -564,6 +675,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/yokohama/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/yokohama/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/yokohama/private-room</loc>
@@ -581,6 +695,9 @@
     <loc>https://cafe-shares.com/area/minatomirai/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/minatomirai/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/minatomirai/private-room</loc>
   </url>
   <url>
@@ -594,6 +711,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/yokohama-motomachi/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/yokohama-motomachi/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/yokohama-motomachi/private-room</loc>
@@ -611,6 +731,9 @@
     <loc>https://cafe-shares.com/area/kamakura/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/kamakura/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/kamakura/private-room</loc>
   </url>
   <url>
@@ -624,6 +747,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/sannomiya/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/sannomiya/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/sannomiya/private-room</loc>
@@ -641,6 +767,9 @@
     <loc>https://cafe-shares.com/area/kobe-motomachi/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/kobe-motomachi/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/kobe-motomachi/private-room</loc>
   </url>
   <url>
@@ -654,6 +783,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/sapporo/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/sapporo/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/sapporo/private-room</loc>
@@ -671,6 +803,9 @@
     <loc>https://cafe-shares.com/area/odori/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/odori/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/odori/private-room</loc>
   </url>
   <url>
@@ -684,6 +819,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/susukino/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/susukino/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/susukino/private-room</loc>
@@ -701,6 +839,9 @@
     <loc>https://cafe-shares.com/area/sendai/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/sendai/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/sendai/private-room</loc>
   </url>
   <url>
@@ -714,6 +855,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/hiroshima/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/hiroshima/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/hiroshima/private-room</loc>
@@ -731,6 +875,9 @@
     <loc>https://cafe-shares.com/area/omiya/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/omiya/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/omiya/private-room</loc>
   </url>
   <url>
@@ -746,6 +893,9 @@
     <loc>https://cafe-shares.com/area/chiba/wifi</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/area/chiba/work</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/chiba/private-room</loc>
   </url>
   <url>
@@ -759,6 +909,9 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/funabashi/wifi</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/area/funabashi/work</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/funabashi/private-room</loc>

@@ -442,8 +442,8 @@ export interface AreaCondition {
   headingLabel: string;
   /** リンク・チップ用（例: Wi-Fi） */
   label: string;
-  /** CafeSearchParams のフラグ名 */
-  paramKey: 'wifi' | 'privateRoom' | 'nonSmoking' | 'petAllowed';
+  /** CafeSearchParams のフラグ名（複合条件は複数） */
+  paramKeys: Array<'wifi' | 'privateRoom' | 'nonSmoking' | 'petAllowed'>;
   /** 条件ページの説明文（エリア名を差し込んで使う） */
   description: (areaName: string) => string;
 }
@@ -453,15 +453,23 @@ export const areaConditions: Array<AreaCondition> = [
     slug: 'wifi',
     headingLabel: 'Wi-Fiのある',
     label: 'Wi-Fi',
-    paramKey: 'wifi',
+    paramKeys: ['wifi'],
     description: (areaName) =>
       `${areaName}でWi-Fiが使えるカフェをまとめました。作業やオンライン会議、勉強の場所探しに。営業中だけの絞り込みもできます。`,
+  },
+  {
+    slug: 'work',
+    headingLabel: '作業向きの',
+    label: '作業向き',
+    paramKeys: ['wifi', 'nonSmoking'],
+    description: (areaName) =>
+      `${areaName}で作業向きのカフェをまとめました。Wi-Fiが使えて禁煙席のある店を中心に掲載しています。電源の有無は店舗により異なるため、来店前に店舗へご確認ください。営業中だけの絞り込みもできます。`,
   },
   {
     slug: 'private-room',
     headingLabel: '個室のある',
     label: '個室',
-    paramKey: 'privateRoom',
+    paramKeys: ['privateRoom'],
     description: (areaName) =>
       `${areaName}で個室のあるカフェをまとめました。打ち合わせや面談、周りを気にせず話したいときに。`,
   },
@@ -469,7 +477,7 @@ export const areaConditions: Array<AreaCondition> = [
     slug: 'non-smoking',
     headingLabel: '禁煙の',
     label: '禁煙',
-    paramKey: 'nonSmoking',
+    paramKeys: ['nonSmoking'],
     description: (areaName) =>
       `${areaName}の禁煙カフェをまとめました。煙を気にせずゆっくり過ごしたいときに。`,
   },
@@ -477,7 +485,7 @@ export const areaConditions: Array<AreaCondition> = [
     slug: 'pet',
     headingLabel: 'ペット可の',
     label: 'ペット可',
-    paramKey: 'petAllowed',
+    paramKeys: ['petAllowed'],
     description: (areaName) =>
       `${areaName}でペット同伴できるカフェをまとめました。愛犬との散歩の合間の休憩に。条件は店舗により異なるため、来店前に店舗へご確認ください。`,
   },
@@ -497,7 +505,9 @@ export const areaSearchParams = (
   ...defaultSearchParams,
   areaCode: area.areaCode,
   keyword: area.keyword,
-  ...(condition ? { [condition.paramKey]: true } : {}),
+  ...(condition
+    ? Object.fromEntries(condition.paramKeys.map((key) => [key, true]))
+    : {}),
 });
 
 export const areaPagePath = (area: AreaPage, condition?: AreaCondition): string =>
