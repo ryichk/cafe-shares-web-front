@@ -27,15 +27,15 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
   return (
     <>
       <Head>
-        <title>{SITE_TITLE}</title>
-        <meta name='description' content={SITE_DESCRIPTION} />
-        <link rel='canonical' href={SITE_URL} />
-        <meta property='og:type' content='website' />
-        <meta property='og:site_name' content={SITE_TITLE} />
-        <meta property='og:title' content={SITE_TITLE} />
-        <meta property='og:description' content={SITE_DESCRIPTION} />
-        <meta property='og:url' content={SITE_URL} />
-        <meta property='og:image' content={`${SITE_URL}/cafe-shares.png`} />
+        <title key='title'>{SITE_TITLE}</title>
+        <meta key='description' name='description' content={SITE_DESCRIPTION} />
+        <link key='canonical' rel='canonical' href={SITE_URL} />
+        <meta key='og:type' property='og:type' content='website' />
+        <meta key='og:site_name' property='og:site_name' content={SITE_TITLE} />
+        <meta key='og:title' property='og:title' content={SITE_TITLE} />
+        <meta key='og:description' property='og:description' content={SITE_DESCRIPTION} />
+        <meta key='og:url' property='og:url' content={SITE_URL} />
+        <meta key='og:image' property='og:image' content={`${SITE_URL}/cafe-shares.png`} />
         <meta name='twitter:card' content='summary_large_image' />
         <meta name='twitter:site' content='@ryichk_dev' />
       </Head>

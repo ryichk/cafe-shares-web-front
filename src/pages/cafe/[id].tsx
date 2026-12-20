@@ -40,14 +40,14 @@ const CafePage: NextPage<{ cafe: Cafe | null }> = ({ cafe }) => {
   return (
     <>
       <Head>
-        <title>{`${cafe.name} | Cafe Shares`}</title>
-        <meta name='description' content={cafe.catchCopy} />
-        <link rel='canonical' href={canonical} />
-        <meta property='og:type' content='website' />
-        <meta property='og:title' content={cafe.name} />
-        <meta property='og:description' content={cafe.catchCopy} />
-        <meta property='og:url' content={canonical} />
-        <meta property='og:image' content={cafe.imageUrl} />
+        <title key='title'>{`${cafe.name} | Cafe Shares`}</title>
+        <meta key='description' name='description' content={cafe.catchCopy} />
+        <link key='canonical' rel='canonical' href={canonical} />
+        <meta key='og:type' property='og:type' content='website' />
+        <meta key='og:title' property='og:title' content={cafe.name} />
+        <meta key='og:description' property='og:description' content={cafe.catchCopy} />
+        <meta key='og:url' property='og:url' content={canonical} />
+        <meta key='og:image' property='og:image' content={cafe.imageUrl} />
       </Head>
       <Header />
       <main className='mx-auto max-w-4xl px-4 pb-28 pt-5 sm:pb-12 sm:pt-8'>
