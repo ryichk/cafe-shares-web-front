@@ -16,6 +16,10 @@ export default class MyDocument extends Document {
           <meta name='msapplication-TileColor' content='#ffffff' />
           <meta name='msapplication-config' content='/favicons/browserconfig.xml' />
           <meta name='theme-color' content='#2F5D46' />
+          <meta name='mobile-web-app-capable' content='yes' />
+          <meta name='apple-mobile-web-app-capable' content='yes' />
+          <meta name='apple-mobile-web-app-title' content='Cafe Shares' />
+          <meta name='apple-mobile-web-app-status-bar-style' content='default' />
           {/* バリューコマース LinkSwitch: 提携リンクを自動変換する */}
           <script dangerouslySetInnerHTML={{ __html: 'var vc_pid = "892780810";' }} />
           <script async src='//aml.valuecommerce.com/vcdal.js' />
