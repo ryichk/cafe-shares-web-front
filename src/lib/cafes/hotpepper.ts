@@ -156,6 +156,9 @@ const fetchHotpepper = async (
 export const searchCafes = async (params: CafeSearchParams): Promise<CafeSearchResult> => {
   const data = await fetchHotpepper({
     start: String(params.start),
+    // 営業中絞り込みは取得後にクライアント側で判定するため、1回あたりの母数を増やす。
+    // APIの上限は100件だが、初期表示のカード数とHTMLサイズのバランスで30件にする。
+    count: params.openNow ? '30' : '10',
     large_area: params.areaCode,
     keyword: params.keyword.replace(/\u3000/g, ' '),
     wifi: params.wifi ? '1' : '0',
