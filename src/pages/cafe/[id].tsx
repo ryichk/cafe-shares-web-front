@@ -6,6 +6,7 @@ import { Map } from '../../components';
 import { CafePhoto } from '../../components/CafePhoto';
 import { AttributeBadges } from '../../components/CardList/Card';
 import { FavoriteButton } from '../../components/FavoriteButton';
+import { ShareButtons } from '../../components/ShareButtons';
 import { ArrowLeftIcon, LocationIcon } from '../../icons';
 import { getCafeById } from '../../lib/cafes';
 import type { Cafe } from '../../lib/cafes/types';
@@ -88,6 +89,7 @@ const CafePage: NextPage<{ cafe: Cafe | null }> = ({ cafe }) => {
         <div className='mt-4 flex flex-wrap items-center gap-3'>
           <AttributeBadges cafe={cafe} size='md' />
           <FavoriteButton cafe={cafe} variant='labeled' />
+          <ShareButtons name={cafe.name} areaLabel={cafe.areaLabel} url={canonical} />
         </div>
         <p className='mt-3 flex items-center gap-1 text-sm text-muted'>
           <LocationIcon classes='h-4 w-4 shrink-0 text-brand-strong' />
