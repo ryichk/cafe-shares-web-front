@@ -92,6 +92,23 @@ export const SearchControls: React.FC<{ searchParams: CafeSearchParams }> = ({
           </form>
 
           <div className='mt-4 flex flex-wrap items-center gap-2'>
+            <button
+              type='button'
+              aria-pressed={searchParams.openNow}
+              onClick={() => apply({ ...searchParams, openNow: !searchParams.openNow })}
+              className={
+                searchParams.openNow
+                  ? 'btn btn-sm gap-1.5 rounded-full border-brand-strong bg-brand-strong text-on-brand shadow-sm'
+                  : 'btn btn-sm gap-1.5 rounded-full border-line bg-surface text-ink hover:border-brand hover:bg-brand-soft'
+              }
+            >
+              {searchParams.openNow ? (
+                <CheckIcon classes='h-4 w-4' />
+              ) : (
+                <span className='h-2 w-2 rounded-full bg-emerald-500' aria-hidden='true' />
+              )}
+              営業中
+            </button>
             {CHIP_KEYS.map((key) => {
               const active = searchParams[key];
               return (

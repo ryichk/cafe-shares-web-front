@@ -15,6 +15,7 @@ export const defaultSearchParams: CafeSearchParams = {
   parking: false,
   petAllowed: false,
   cardAccepted: false,
+  openNow: false,
   sortOrder: 'recommended',
 };
 
@@ -53,6 +54,7 @@ export const parseSearchParams = (
     parking: bool('parking'),
     petAllowed: bool('pet'),
     cardAccepted: bool('card'),
+    openNow: bool('openNow'),
     sortOrder: sortOrderFromCode(params.get('order')),
   };
 };
@@ -68,6 +70,7 @@ export const serializeSearchParams = (params: CafeSearchParams): string => {
     parking: params.parking ? '1' : '0',
     pet: params.petAllowed ? '1' : '0',
     card: params.cardAccepted ? '1' : '0',
+    openNow: params.openNow ? '1' : '0',
     order: sortOrderToCode(params.sortOrder),
   });
   return query.toString();

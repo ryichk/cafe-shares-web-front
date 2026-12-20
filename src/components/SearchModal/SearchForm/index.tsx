@@ -36,6 +36,7 @@ export const SearchForm: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       parking: parking === '1',
       petAllowed: pet === '1',
       cardAccepted: card === '1',
+      openNow: params.openNow,
       sortOrder: sortOrder === '1' ? 'name' : sortOrder === '3' ? 'area' : 'recommended',
     });
     void router.push(`/search/${query}`);
