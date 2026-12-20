@@ -23,8 +23,21 @@ const CHIP_KEYS: Array<AttributeKey> = [
  * チップは1タップで検索へ反映、詳細条件はボトムシート（SearchModal）で開く。
  * 将来の属性（電源など）もチップとして追加できる形にしている。
  */
-export const SearchControls: React.FC<{ searchParams: CafeSearchParams }> = ({
+export interface SearchControlsProps {
+  searchParams: CafeSearchParams;
+  /** 見出し上の小さいラベル（エリアページ用に差し替え可能） */
+  eyebrow?: string;
+  /** H1見出し（エリアページ用に差し替え可能） */
+  heading?: React.ReactNode;
+  /** 見出し下の説明文（エリアページ用に差し替え可能） */
+  description?: string;
+}
+
+export const SearchControls: React.FC<SearchControlsProps> = ({
   searchParams,
+  eyebrow = '目的に合うカフェ探し',
+  heading,
+  description = '作業、打ち合わせ、ペットとの時間。エリアと条件で、目的に合うカフェを絞り込めます。',
 }) => {
   const router = useRouter();
   const [keyword, setKeyword] = useState(searchParams.keyword);
@@ -36,17 +49,17 @@ export const SearchControls: React.FC<{ searchParams: CafeSearchParams }> = ({
     <section className='hero-band relative overflow-hidden border-b border-line'>
       <div className='hero-pattern pointer-events-none absolute inset-0' aria-hidden='true' />
       <div className='relative mx-auto max-w-6xl px-4 pb-8 pt-8 sm:pb-10 sm:pt-12'>
-        <p className='text-xs font-bold tracking-[0.2em] text-terracotta-strong'>
-          目的に合うカフェ探し
-        </p>
+        <p className='text-xs font-bold tracking-[0.2em] text-terracotta-strong'>{eyebrow}</p>
         <h1 className='mt-2 text-3xl font-bold leading-tight text-ink sm:text-4xl'>
-          今日のカフェを、
-          <br className='sm:hidden' />
-          条件で見つける。
+          {heading ?? (
+            <>
+              今日のカフェを、
+              <br className='sm:hidden' />
+              条件で見つける。
+            </>
+          )}
         </h1>
-        <p className='mt-2 max-w-xl text-sm text-muted sm:text-base'>
-          作業、打ち合わせ、ペットとの時間。エリアと条件で、目的に合うカフェを絞り込めます。
-        </p>
+        <p className='mt-2 max-w-xl text-sm text-muted sm:text-base'>{description}</p>
 
         <div className='mt-6 rounded-3xl border border-line bg-surface/95 p-4 shadow-md backdrop-blur sm:p-5'>
           <form
