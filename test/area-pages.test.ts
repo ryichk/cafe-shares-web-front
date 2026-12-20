@@ -1,0 +1,67 @@
+import '@jest/globals';
+import { readFileSync } from 'fs';
+import { join } from 'path';
+
+import {
+  areaConditions,
+  areaPagePath,
+  areaPages,
+  areaSearchParams,
+  getAreaCondition,
+  getAreaPage,
+  sitemapPaths,
+} from '../src/data/areaPages';
+
+describe('areaPages', () => {
+  test('slugが重複していない', () => {
+    const slugs = areaPages.map((area) => area.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    const conditionSlugs = areaConditions.map((condition) => condition.slug);
+    expect(new Set(conditionSlugs).size).toBe(conditionSlugs.length);
+  });
+
+  test('全エリアに紹介文とキーワードがある', () => {
+    for (const area of areaPages) {
+      expect(area.intro.length).toBeGreaterThan(30);
+      expect(area.keyword).not.toBe('');
+    }
+  });
+
+  test('エリア検索条件はキーワードと都道府県コードを持つ', () => {
+    const ebisu = getAreaPage('ebisu');
+    expect(ebisu).toBeDefined();
+    const params = areaSearchParams(ebisu!);
+    expect(params.keyword).toBe('恵比寿');
+    expect(params.areaCode).toBe('Z011');
+    expect(params.wifi).toBe(false);
+  });
+
+  test('条件ページは対応フラグだけが立つ', () => {
+    const ebisu = getAreaPage('ebisu')!;
+    const wifi = getAreaCondition('wifi')!;
+    const params = areaSearchParams(ebisu, wifi);
+    expect(params.wifi).toBe(true);
+    expect(params.privateRoom).toBe(false);
+    expect(params.nonSmoking).toBe(false);
+    expect(params.petAllowed).toBe(false);
+  });
+
+  test('不明なslugはundefined', () => {
+    expect(getAreaPage('unknown')).toBeUndefined();
+    expect(getAreaCondition('unknown')).toBeUndefined();
+  });
+
+  test('パス生成', () => {
+    const ebisu = getAreaPage('ebisu')!;
+    expect(areaPagePath(ebisu)).toBe('/area/ebisu');
+    expect(areaPagePath(ebisu, getAreaCondition('wifi'))).toBe('/area/ebisu/wifi');
+  });
+
+  test('sitemap.xmlがsitemapPaths()と一致する', () => {
+    const xml = readFileSync(join(process.cwd(), 'public/sitemap.xml'), 'utf-8');
+    const locs = [...xml.matchAll(/<loc>https:\/\/cafe-shares\.com([^<]*)<\/loc>/g)].map(
+      (match) => match[1],
+    );
+    expect(locs).toEqual(sitemapPaths());
+  });
+});

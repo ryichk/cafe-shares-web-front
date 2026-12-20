@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import cafeSharesImgForDarkMode from '../../assets/images/cafe-shares-for-dark.png';
 import hotpepperImg from '../../assets/images/hotpepper-s.gif';
+import { areaPagePath, areaPages } from '../../data/areaPages';
 
 /**
  * フッター。データ提供元のクレジット表示はここに集約する
@@ -54,6 +55,18 @@ export const Footer: React.FC = () => (
           カフェを探す
         </Link>
       </div>
+      <nav aria-label='エリア別カフェ一覧' className='mt-6 border-t border-white/15 pt-5'>
+        <p className='text-sm font-bold text-[#f4f1de]'>エリアから探す</p>
+        <ul className='mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#f4f1de]/80'>
+          {areaPages.map((area) => (
+            <li key={area.slug}>
+              <Link href={areaPagePath(area)} className='underline-offset-4 hover:underline'>
+                {area.name}のカフェ
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   </footer>
 );
