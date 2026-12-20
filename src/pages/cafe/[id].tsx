@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Map } from '../../components';
 import { CafePhoto } from '../../components/CafePhoto';
 import { AttributeBadges } from '../../components/CardList/Card';
+import { FavoriteButton } from '../../components/FavoriteButton';
 import { ArrowLeftIcon, LocationIcon } from '../../icons';
 import { getCafeById } from '../../lib/cafes';
 import type { Cafe } from '../../lib/cafes/types';
@@ -84,8 +85,9 @@ const CafePage: NextPage<{ cafe: Cafe | null }> = ({ cafe }) => {
         {cafe.catchCopy ? (
           <p className='mt-2 text-base leading-relaxed text-muted sm:text-lg'>{cafe.catchCopy}</p>
         ) : null}
-        <div className='mt-4'>
+        <div className='mt-4 flex flex-wrap items-center gap-3'>
           <AttributeBadges cafe={cafe} size='md' />
+          <FavoriteButton cafe={cafe} variant='labeled' />
         </div>
         <p className='mt-3 flex items-center gap-1 text-sm text-muted'>
           <LocationIcon classes='h-4 w-4 shrink-0 text-brand-strong' />

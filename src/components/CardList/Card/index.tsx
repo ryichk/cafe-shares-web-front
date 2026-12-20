@@ -5,6 +5,7 @@ import { LocationIcon } from '../../../icons';
 import type { Cafe } from '../../../lib/cafes/types';
 import { ATTRIBUTE_LABELS, AttributeIcon, type AttributeKey } from '../../AttributeIcon';
 import { CafePhoto } from '../../CafePhoto';
+import { FavoriteButton } from '../../FavoriteButton';
 import { OpenNowBadge } from '../../OpenNowBadge';
 
 const BADGE_KEYS: Array<AttributeKey> = [
@@ -56,6 +57,7 @@ export const Card: React.FC<{ cafe: Cafe }> = ({ cafe }) => (
           {cafe.genreLabel}
         </span>
       ) : null}
+      <FavoriteButton cafe={cafe} />
       {cafe.budgetLabel ? (
         <span className='absolute bottom-3 right-3 rounded-full bg-surface/90 px-2.5 py-0.5 text-xs font-bold text-brand-strong backdrop-blur-sm'>
           予算 {cafe.budgetLabel}
