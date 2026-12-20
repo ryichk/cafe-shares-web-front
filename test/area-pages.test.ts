@@ -46,6 +46,15 @@ describe('areaPages', () => {
     expect(params.petAllowed).toBe(false);
   });
 
+  test('作業向きはWi-Fiと禁煙の複合条件', () => {
+    const ebisu = getAreaPage('ebisu')!;
+    const params = areaSearchParams(ebisu, getAreaCondition('work'));
+    expect(params.wifi).toBe(true);
+    expect(params.nonSmoking).toBe(true);
+    expect(params.privateRoom).toBe(false);
+    expect(params.petAllowed).toBe(false);
+  });
+
   test('不明なslugはundefined', () => {
     expect(getAreaPage('unknown')).toBeUndefined();
     expect(getAreaCondition('unknown')).toBeUndefined();
