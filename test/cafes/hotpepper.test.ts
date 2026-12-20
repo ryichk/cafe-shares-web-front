@@ -1,4 +1,5 @@
-import { mapHotpepperShop } from '../../src/lib/cafes/hotpepper';
+import { mapHotpepperShop, searchCafes } from '../../src/lib/cafes/hotpepper';
+import type { CafeSearchParams } from '../../src/lib/cafes/types';
 import { parseSearchParams, serializeSearchParams } from '../../src/lib/cafes/search-params';
 
 describe('hotpepper provider mapping', () => {
@@ -68,5 +69,47 @@ describe('search params', () => {
     expect(params.sortOrder).toBe('name');
     const reparsed = parseSearchParams(serializeSearchParams(params));
     expect(reparsed).toEqual(params);
+  });
+});
+
+describe('searchCafes page size', () => {
+  const baseParams: CafeSearchParams = {
+    start: 1,
+    areaCode: 'Z011',
+    keyword: '',
+    wifi: false,
+    privateRoom: false,
+    nonSmoking: false,
+    parking: false,
+    petAllowed: false,
+    cardAccepted: false,
+    openNow: false,
+    sortOrder: 'recommended',
+  };
+
+  test('fetches 30 at a time only when filtering by open now', async () => {
+    const originalKey = process.env.API_KEY;
+    const originalFetch = global.fetch;
+    process.env.API_KEY = 'test-key';
+    const urls: Array<string> = [];
+    global.fetch = (async (input: RequestInfo | URL) => {
+      urls.push(String(input));
+      return {
+        ok: true,
+        json: async () => ({
+          results: { results_available: 0, results_returned: 0, results_start: 1, shop: [] },
+        }),
+      } as Response;
+    }) as typeof fetch;
+    try {
+      await searchCafes(baseParams);
+      await searchCafes({ ...baseParams, openNow: true });
+    } finally {
+      global.fetch = originalFetch;
+      if (originalKey === undefined) delete process.env.API_KEY;
+      else process.env.API_KEY = originalKey;
+    }
+    expect(new URL(urls[0]).searchParams.get('count')).toBe('10');
+    expect(new URL(urls[1]).searchParams.get('count')).toBe('30');
   });
 });

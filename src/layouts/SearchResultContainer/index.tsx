@@ -77,13 +77,21 @@ export const SearchResultContainer: React.FC<SearchResultContainerProps> = ({
       {/* 件数と表示切り替えはスクロール追従。クレジット表示はフッターに置く */}
       <div className='sticky top-[3.75rem] z-30 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface/90 px-4 py-2.5 shadow-sm backdrop-blur'>
         <p className='text-sm text-muted' aria-live='polite'>
-          {searchParams.openNow ? (
+          {searchParams.openNow && !now ? (
+            // 判定前（SSR・ハイドレーション前）は未絞り込みの件数を営業中と表示しない
+            <>営業中を確認中…</>
+          ) : searchParams.openNow ? (
             <>
+              表示中{' '}
               <span className='text-lg font-bold text-brand-strong'>
                 {visibleCafes.length.toLocaleString()}
               </span>{' '}
               件が営業中
-              <span className='ml-1 text-xs'>（全{totalCount.toLocaleString()}件中、判定できない店舗は除く）</span>
+              <span className='ml-1 text-xs'>
+                {hasMore
+                  ? `（全${totalCount.toLocaleString()}件から順に読み込み中、判定できない店舗は除く）`
+                  : `（全${totalCount.toLocaleString()}件中、判定できない店舗は除く）`}
+              </span>
             </>
           ) : (
             <>
@@ -155,7 +163,21 @@ export const SearchResultContainer: React.FC<SearchResultContainerProps> = ({
       ) : searchParams.openNow && !now ? (
         <CafeSkeleton />
       ) : view === 'map' ? (
-        <CafeMap cafes={visibleCafes} />
+        <>
+          <CafeMap cafes={visibleCafes} />
+          {hasMore ? (
+            <div className='mt-5 text-center'>
+              <button
+                type='button'
+                onClick={() => void loadMore()}
+                disabled={loading}
+                className='btn btn-sm border-brand-strong bg-brand-strong text-on-brand disabled:opacity-60'
+              >
+                {loading ? '読み込み中…' : 'さらに読み込む'}
+              </button>
+            </div>
+          ) : null}
+        </>
       ) : visibleCafes.length === 0 && !hasMore && !loading ? (
         <div className='rounded-3xl border border-dashed border-line bg-surface-muted px-6 py-12 text-center'>
           <p className='text-lg font-bold text-ink'>いま営業中のカフェが見つかりませんでした</p>
