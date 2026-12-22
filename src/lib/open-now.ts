@@ -125,14 +125,35 @@ export const parseOpeningHours = (text: string): Array<Interval> => {
   return intervals;
 };
 
-/** 定休日テキストが曜日そのもの（例: 「火」「月・水」）の場合だけ曜日を返す */
+/**
+ * 定休日テキストが曜日リスト（例: 「火」「月・水」「日、祝日」
+ * 「土（第３）、日、祝日」）の場合だけ、確実に定休の曜日を返す。
+ * 「祝日」「祝前日」と「第N曜日」指定は曜日としては返さない
+ * （祝日カレンダー・週番号を持たないため判定に使わない）。
+ * 自由文は誤判定を避けて空配列にする。
+ */
 export const parseClosedDays = (text: string): Array<number> => {
   if (!text) return [];
   const normalized = text.replace(/曜日/g, '').replace(/\s/g, '');
-  if (!/^[月火水木金土日]([、・][月火水木金土日])*$/.test(normalized)) return [];
-  return normalized
-    .split(/[、・]/)
-    .map((day) => WEEKDAYS.indexOf(day as (typeof WEEKDAYS)[number]));
+  const days: Array<number> = [];
+  // 「第２・第３」の・で割らないよう、括弧内は区切らない
+  const tokens = normalized
+    .split('、')
+    .flatMap((part) => (part.includes('（') ? [part] : part.split('・')));
+  for (const token of tokens) {
+    if (/^[月火水木金土日]$/.test(token)) {
+      days.push(WEEKDAYS.indexOf(token as (typeof WEEKDAYS)[number]));
+    } else if (
+      token === '祝日' ||
+      token === '祝前日' ||
+      /^[月火水木金土日]（第[０-９0-9]+(?:・第[０-９0-9]+)*）$/.test(token)
+    ) {
+      // 曜日としては確定できないため読み飛ばす
+    } else {
+      return [];
+    }
+  }
+  return days;
 };
 
 /**
