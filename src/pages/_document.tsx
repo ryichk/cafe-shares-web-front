@@ -1,7 +1,4 @@
 import Document, { Html, Head, Main, NextScript } from 'next/document';
-import Script from 'next/script';
-
-import { GA_TRACKING_ID } from '../lib/gtag';
 
 export default class MyDocument extends Document {
   render() {
@@ -27,25 +24,6 @@ export default class MyDocument extends Document {
         <body>
           <Main />
           <NextScript />
-          {GA_TRACKING_ID ? (
-            <>
-              <Script
-                async
-                src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`}
-                strategy='afterInteractive'
-              />
-              <Script id='google-analytics' strategy='afterInteractive'>
-                {`
-                  window.dataLayer = window.dataLayer || [];
-                  function gtag(){dataLayer.push(arguments);}
-                  gtag('js', new Date());
-                  gtag('config', '${GA_TRACKING_ID}', {
-                    page_path: window.location.pathname,
-                  });
-                `}
-              </Script>
-            </>
-          ) : null}
         </body>
       </Html>
     );
