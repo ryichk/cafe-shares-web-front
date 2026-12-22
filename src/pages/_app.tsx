@@ -1,7 +1,6 @@
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import Script from 'next/script';
 import { ThemeProvider } from 'next-themes';
 import { useEffect } from 'react';
 
@@ -40,25 +39,7 @@ const MyApp = ({ Component, pageProps }: AppProps) => {
         <meta name='twitter:card' content='summary_large_image' />
         <meta name='twitter:site' content='@ryichk_dev' />
       </Head>
-      {gtag.GA_TRACKING_ID ? (
-        <>
-          <Script
-            async
-            src={`https://www.googletagmanager.com/gtag/js?id=${gtag.GA_TRACKING_ID}`}
-            strategy='afterInteractive'
-          />
-          <Script id='google-analytics' strategy='afterInteractive'>
-            {`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${gtag.GA_TRACKING_ID}', {
-                page_path: window.location.pathname,
-              });
-            `}
-          </Script>
-        </>
-      ) : null}
+      {/* GAローダーは_document.tsxで初期HTMLに出力する */}
       <ThemeProvider attribute='class'>
         <Component {...pageProps} />
       </ThemeProvider>

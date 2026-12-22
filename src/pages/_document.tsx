@@ -1,5 +1,7 @@
 import Document, { Html, Head, Main, NextScript } from 'next/document';
 
+const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
+
 export default class MyDocument extends Document {
   render() {
     return (
@@ -17,6 +19,25 @@ export default class MyDocument extends Document {
           <meta name='apple-mobile-web-app-capable' content='yes' />
           <meta name='apple-mobile-web-app-title' content='Cafe Shares' />
           <meta name='apple-mobile-web-app-status-bar-style' content='default' />
+          {/* Google Analytics: next/scriptのafterInteractiveはハイドレーション後注入で
+              検出・発火が不安定だったため、初期HTMLに直接出す */}
+          {GA_TRACKING_ID ? (
+            <>
+              <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`} />
+              <script
+                dangerouslySetInnerHTML={{
+                  __html: `
+                    window.dataLayer = window.dataLayer || [];
+                    function gtag(){dataLayer.push(arguments);}
+                    gtag('js', new Date());
+                    gtag('config', '${GA_TRACKING_ID}', {
+                      page_path: window.location.pathname,
+                    });
+                  `,
+                }}
+              />
+            </>
+          ) : null}
           {/* バリューコマース LinkSwitch: 提携リンクを自動変換する */}
           <script dangerouslySetInnerHTML={{ __html: 'var vc_pid = "892780810";' }} />
           <script async src='//aml.valuecommerce.com/vcdal.js' />
