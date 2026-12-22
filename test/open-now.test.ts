@@ -121,6 +121,24 @@ describe('parse helpers', () => {
     expect(parseClosedDays('不定休（年末年始お休みあり）')).toEqual([]);
     expect(parseClosedDays('年末年始（12/31～1/1）はお休みです。')).toEqual([]);
   });
+
+  test('parseClosedDays: 祝日・祝前日・第N曜日を含むリストから確実な曜日だけ返す', () => {
+    // 本番データで実際に現れる表記（2026-12-22、51エリア495店舗中20店舗）
+    expect(parseClosedDays('日、祝日')).toEqual([0]);
+    expect(parseClosedDays('土、日、祝日')).toEqual([6, 0]);
+    expect(parseClosedDays('月、火、水、木、金、日、祝日、祝前日')).toEqual([1, 2, 3, 4, 5, 0]);
+    expect(parseClosedDays('土（第３）、日、祝日')).toEqual([0]);
+    expect(parseClosedDays('土（第２・第３）、日、祝日')).toEqual([0]);
+    expect(parseClosedDays('月（第３）、日')).toEqual([0]);
+    expect(parseClosedDays('祝日やその他特別休業によって変化します。')).toEqual([]);
+  });
+
+  test('定休日「日、祝日」は祝前日区分があっても日曜は営業時間外と判定する', () => {
+    // 本番店舗の実表記。従来は定休日が読めず、日曜は判定不能（null）だった
+    const hours = '月～土、祝前日: 11:00～15:00 （料理L.O. 14:00 ドリンクL.O. 14:00）';
+    expect(judgeOpenStatus(hours, '日、祝日', 0, at(12))).toBe('closed');
+    expect(judgeOpenStatus(hours, '日、祝日', 1, at(12))).toBe('open');
+  });
 });
 
 describe('filterOpenNow', () => {
