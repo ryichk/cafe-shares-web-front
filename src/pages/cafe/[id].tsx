@@ -3,7 +3,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 
 import { Map } from '../../components';
-import { CafePhoto } from '../../components/CafePhoto';
+import { CafeShortVideo } from '../../components/CafeShortVideo';
 import { AttributeBadges } from '../../components/CardList/Card';
 import { FavoriteButton } from '../../components/FavoriteButton';
 import { ShareButtons } from '../../components/ShareButtons';
@@ -59,26 +59,7 @@ const CafePage: NextPage<{ cafe: Cafe | null }> = ({ cafe }) => {
           カフェ一覧へ戻る
         </Link>
 
-        <CafePhoto
-          imageUrl={cafe.imageUrl}
-          name={cafe.name}
-          className='group mt-4 aspect-[16/9] rounded-3xl shadow-md'
-        >
-          <div
-            className='pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/50 to-transparent'
-            aria-hidden='true'
-          />
-          {cafe.genreLabel ? (
-            <span className='absolute bottom-4 left-4 rounded-full bg-black/55 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm'>
-              {cafe.genreLabel}
-            </span>
-          ) : null}
-          {cafe.budgetLabel ? (
-            <span className='absolute bottom-4 right-4 rounded-full bg-surface/90 px-3 py-1 text-xs font-bold text-brand-strong backdrop-blur-sm'>
-              予算 {cafe.budgetLabel}
-            </span>
-          ) : null}
-        </CafePhoto>
+        <CafeShortVideo cafe={cafe} />
 
         <h1 className='mt-6 text-3xl font-bold leading-tight text-ink sm:text-4xl'>
           {cafe.name}
