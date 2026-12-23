@@ -1,9 +1,10 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { Cafe } from '../lib/cafes/types';
+import * as gtag from '../lib/gtag';
 
 /**
- * 店舗詳細の短尺紹介動画（試作）。
+ * 店舗詳細の短尺紹介動画。
  *
  * - 動画ファイルは生成・保存せず、APIから都度取得した店舗写真1枚と
  *   店舗情報テキストをクライアント側でアニメーション表示する。
@@ -46,11 +47,37 @@ const attributeLabels = (cafe: Cafe): Array<string> => {
 export const CafeShortVideo: React.FC<{ cafe: Cafe }> = ({ cafe }) => {
   const [playing, setPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
+  const elapsedRef = useRef(0);
+  const viewedCafeIdRef = useRef<string | null>(null);
+  const completedRef = useRef(false);
 
-  const play = useCallback(() => {
-    setElapsed((current) => (current >= SHORT_VIDEO_DURATION_MS ? 0 : current));
-    setPlaying(true);
-  }, []);
+  // 動画表示（店舗ごとに1回）
+  useEffect(() => {
+    if (viewedCafeIdRef.current === cafe.id) return;
+    viewedCafeIdRef.current = cafe.id;
+    gtag.event({
+      action: 'short_video_view',
+      category: 'ShortVideo',
+      label: `${cafe.id}: ${cafe.name}`,
+    });
+  }, [cafe.id, cafe.name]);
+
+  const play = useCallback(
+    (trigger: 'autoplay' | 'manual' = 'manual') => {
+      if (elapsedRef.current >= SHORT_VIDEO_DURATION_MS) {
+        elapsedRef.current = 0;
+        completedRef.current = false;
+        setElapsed(0);
+      }
+      gtag.event({
+        action: 'short_video_play',
+        category: 'ShortVideo',
+        label: `${trigger}: ${cafe.id}: ${cafe.name}`,
+      });
+      setPlaying(true);
+    },
+    [cafe.id, cafe.name],
+  );
   const pause = useCallback(() => setPlaying(false), []);
 
   useEffect(() => {
@@ -60,9 +87,11 @@ export const CafeShortVideo: React.FC<{ cafe: Cafe }> = ({ cafe }) => {
         const next = current + 100;
         if (next >= SHORT_VIDEO_DURATION_MS) {
           window.clearInterval(timer);
+          elapsedRef.current = SHORT_VIDEO_DURATION_MS;
           setPlaying(false);
           return SHORT_VIDEO_DURATION_MS;
         }
+        elapsedRef.current = next;
         return next;
       });
     }, 100);
@@ -72,9 +101,20 @@ export const CafeShortVideo: React.FC<{ cafe: Cafe }> = ({ cafe }) => {
   // 自動再生はモーション低減設定を尊重する。音声はない。
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = window.setTimeout(play, 0);
+    const timer = window.setTimeout(() => play('autoplay'), 0);
     return () => window.clearTimeout(timer);
   }, [play]);
+
+  // 再生完了（1回の再生につき1回）
+  useEffect(() => {
+    if (elapsed < SHORT_VIDEO_DURATION_MS || completedRef.current) return;
+    completedRef.current = true;
+    gtag.event({
+      action: 'short_video_complete',
+      category: 'ShortVideo',
+      label: `${cafe.id}: ${cafe.name}`,
+    });
+  }, [cafe.id, cafe.name, elapsed]);
 
   const scene = sceneIndexAt(elapsed);
   const progress = Math.min(1, elapsed / SHORT_VIDEO_DURATION_MS);
@@ -194,7 +234,7 @@ export const CafeShortVideo: React.FC<{ cafe: Cafe }> = ({ cafe }) => {
       <div className='absolute inset-x-0 bottom-0 flex items-center gap-3 p-3'>
         <button
           type='button'
-          onClick={playing ? pause : play}
+          onClick={playing ? pause : () => play('manual')}
           aria-label={finished ? 'もう一度再生' : playing ? '一時停止' : '再生'}
           className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition hover:bg-black/75'
         >
