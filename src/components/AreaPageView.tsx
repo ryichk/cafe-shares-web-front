@@ -6,8 +6,9 @@ import {
   areaConditions,
   areaPagePath,
   areaPages,
-  type AreaCondition,
+  getAreaCondition,
   type AreaPage,
+  type SerializableAreaCondition,
 } from '../data/areaPages';
 import type { CafeSearchParams, CafeSearchResult } from '../lib/cafes/types';
 import { serializeSearchParams } from '../lib/cafes/search-params';
@@ -19,7 +20,7 @@ const SITE_URL = 'https://cafe-shares.com';
 
 export interface AreaPageViewProps {
   area: AreaPage;
-  condition: AreaCondition | null;
+  condition: SerializableAreaCondition | null;
   result: CafeSearchResult;
   searchParams: CafeSearchParams;
 }
@@ -42,8 +43,11 @@ export const AreaPageView: React.FC<AreaPageViewProps> = ({
     : `${area.name}のカフェ｜Wi-Fi・個室・禁煙・ペット可で探せる | Cafe Shares`;
   const countText =
     !result.unavailable && result.totalCount > 0 ? `現在${result.totalCount}件掲載。` : '';
+  const conditionDescription = condition
+    ? (getAreaCondition(condition.slug)?.description(area.name) ?? '')
+    : '';
   const description = condition
-    ? `${condition.description(area.name)}${countText}`
+    ? `${conditionDescription}${countText}`
     : `${area.name}のカフェをWi-Fi・個室・禁煙・ペット可などの条件で絞り込んで探せます。営業中だけの表示もできます。${countText}`;
   const canonical = `${SITE_URL}${areaPagePath(area, condition ?? undefined)}`;
 
@@ -86,7 +90,7 @@ export const AreaPageView: React.FC<AreaPageViewProps> = ({
           searchParams={searchParams}
           eyebrow={`${area.name}のカフェ探し`}
           heading={heading}
-          description={condition ? condition.description(area.name) : area.intro}
+          description={condition ? conditionDescription : area.intro}
         />
         {!result.unavailable && result.cafes.length > 0 ? (
           <div className='mx-auto max-w-6xl px-4 pt-5'>

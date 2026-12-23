@@ -9,6 +9,7 @@ import {
   areaSearchParams,
   getAreaCondition,
   getAreaPage,
+  serializeAreaCondition,
   sitemapPaths,
 } from '../src/data/areaPages';
 
@@ -53,6 +54,16 @@ describe('areaPages', () => {
     expect(params.nonSmoking).toBe(true);
     expect(params.privateRoom).toBe(false);
     expect(params.petAllowed).toBe(false);
+  });
+
+  test('条件定義はSSR propsとしてJSON化しても欠けない', () => {
+    for (const condition of areaConditions) {
+      const serialized = serializeAreaCondition(condition);
+      expect(JSON.parse(JSON.stringify(serialized))).toEqual(serialized);
+      expect(serialized).not.toHaveProperty('description');
+      // 表示側はslugから定義を引き直して説明文を使う
+      expect(getAreaCondition(serialized.slug)?.description('恵比寿')).toContain('恵比寿');
+    }
   });
 
   test('不明なslugはundefined', () => {
