@@ -12,6 +12,7 @@ import {
 import type { CafeSearchParams, CafeSearchResult } from '../lib/cafes/types';
 import { serializeSearchParams } from '../lib/cafes/search-params';
 import { Header, Footer, SearchResultContainer } from '../layouts';
+import { AreaVideo } from './AreaVideo';
 import { SearchControls } from './SearchControls';
 
 const SITE_URL = 'https://cafe-shares.com';
@@ -87,6 +88,17 @@ export const AreaPageView: React.FC<AreaPageViewProps> = ({
           heading={heading}
           description={condition ? condition.description(area.name) : area.intro}
         />
+        {!result.unavailable && result.cafes.length > 0 ? (
+          <div className='mx-auto max-w-6xl px-4 pt-5'>
+            <AreaVideo
+              pageKey={condition ? `${area.slug}/${condition.slug}` : area.slug}
+              heading={heading}
+              areaName={area.name}
+              cafes={result.cafes}
+              totalCount={result.totalCount}
+            />
+          </div>
+        ) : null}
         <nav
           aria-label={`${area.name}の条件別ページ`}
           className='mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 pt-5'
