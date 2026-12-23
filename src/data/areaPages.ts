@@ -497,6 +497,20 @@ export const getAreaPage = (slug: string): AreaPage | undefined =>
 export const getAreaCondition = (slug: string): AreaCondition | undefined =>
   areaConditions.find((condition) => condition.slug === slug);
 
+/**
+ * SSR propsとしてクライアントへ渡せる条件定義。
+ * descriptionは関数なのでJSON化で落ち、ハイドレーション時に例外になる。
+ * 表示側ではslugから定義を引き直してdescriptionを使う。
+ */
+export type SerializableAreaCondition = Omit<AreaCondition, 'description'>;
+
+export const serializeAreaCondition = (
+  condition: AreaCondition,
+): SerializableAreaCondition => {
+  const { description: _description, ...serializable } = condition;
+  return serializable;
+};
+
 /** エリアページ表示用の検索条件を組み立てる */
 export const areaSearchParams = (
   area: AreaPage,
@@ -510,7 +524,10 @@ export const areaSearchParams = (
     : {}),
 });
 
-export const areaPagePath = (area: AreaPage, condition?: AreaCondition): string =>
+export const areaPagePath = (
+  area: AreaPage,
+  condition?: Pick<AreaCondition, 'slug'>,
+): string =>
   condition ? `/area/${area.slug}/${condition.slug}` : `/area/${area.slug}`;
 
 /** sitemap.xml に載せるエリアページURL一覧（トップ含む） */
