@@ -7,6 +7,7 @@ import {
   areaPagePath,
   areaPages,
   getAreaCondition,
+  shouldNoindexConditionPage,
   type AreaPage,
   type SerializableAreaCondition,
 } from '../data/areaPages';
@@ -74,6 +75,9 @@ export const AreaPageView: React.FC<AreaPageViewProps> = ({
         <title key='title'>{title}</title>
         <meta key='description' name='description' content={description} />
         <link key='canonical' rel='canonical' href={canonical} />
+        {shouldNoindexConditionPage(condition, result.totalCount, result.unavailable) ? (
+          <meta key='robots' name='robots' content='noindex,follow' />
+        ) : null}
         <meta key='og:type' property='og:type' content='website' />
         <meta key='og:title' property='og:title' content={title} />
         <meta key='og:description' property='og:description' content={description} />
@@ -143,6 +147,27 @@ export const AreaPageView: React.FC<AreaPageViewProps> = ({
             searchParams={searchParams}
           />
         </div>
+        <section aria-label='カフェ選びガイド' className='mx-auto max-w-6xl px-4 pb-2 pt-2'>
+          <h2 className='text-lg font-bold text-ink'>カフェ選びガイド</h2>
+          <ul className='mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm'>
+            <li>
+              <Link
+                href='/guide/work-cafe'
+                className='font-medium text-brand-strong underline-offset-4 hover:underline'
+              >
+                作業向きカフェの選び方
+              </Link>
+            </li>
+            <li>
+              <Link
+                href='/guide/conditions'
+                className='font-medium text-brand-strong underline-offset-4 hover:underline'
+              >
+                条件（Wi-Fi・禁煙・営業中）の見方
+              </Link>
+            </li>
+          </ul>
+        </section>
         <section aria-label='他のエリアのカフェ' className='mx-auto max-w-6xl px-4 pb-4 pt-2'>
           <h2 className='text-lg font-bold text-ink'>他のエリアのカフェ</h2>
           <ul className='mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm'>

@@ -530,11 +530,80 @@ export const areaPagePath = (
 ): string =>
   condition ? `/area/${area.slug}/${condition.slug}` : `/area/${area.slug}`;
 
-/** sitemap.xml に載せるエリアページURL一覧（トップ含む） */
+/**
+ * 掲載2件以下の条件ページ（2026-12-24に本番で実測、43ページ）。
+ * 検索意図に対して答えが薄いためsitemapから除外する。ページ自体は残し、
+ * 表示側ではSSRの掲載件数でnoindexを判定する（件数が回復すれば自動で戻る）。
+ * sitemap側の除外リストは月次計測のたびに実測して見直す。
+ */
+export const thinConditionPagePaths: ReadonlySet<string> = new Set([
+  '/area/akihabara/pet',
+  '/area/akihabara/private-room',
+  '/area/arashiyama/private-room',
+  '/area/asakusa/private-room',
+  '/area/daikanyama/private-room',
+  '/area/daimyo/pet',
+  '/area/daimyo/private-room',
+  '/area/gion/pet',
+  '/area/gion/private-room',
+  '/area/hakata/private-room',
+  '/area/horie/private-room',
+  '/area/jiyugaoka/private-room',
+  '/area/kagurazaka/pet',
+  '/area/kagurazaka/private-room',
+  '/area/karasuma/pet',
+  '/area/karasuma/private-room',
+  '/area/kawaramachi/pet',
+  '/area/kawaramachi/private-room',
+  '/area/kichijoji/private-room',
+  '/area/kobe-motomachi/private-room',
+  '/area/koenji/private-room',
+  '/area/kyobashi-osaka/pet',
+  '/area/kyobashi-osaka/private-room',
+  '/area/minatomirai/pet',
+  '/area/minatomirai/private-room',
+  '/area/nakameguro/private-room',
+  '/area/nakano/private-room',
+  '/area/odori/pet',
+  '/area/odori/private-room',
+  '/area/osu/private-room',
+  '/area/shimokitazawa/private-room',
+  '/area/shinagawa/private-room',
+  '/area/susukino/pet',
+  '/area/susukino/private-room',
+  '/area/tennoji/pet',
+  '/area/tennoji/private-room',
+  '/area/tokyo/pet',
+  '/area/tokyo/private-room',
+  '/area/ueno/pet',
+  '/area/umeda/pet',
+  '/area/yakuin/pet',
+  '/area/yakuin/private-room',
+  '/area/yokohama-motomachi/private-room',
+]);
+
+/**
+ * 条件ページをnoindexにするか。SSRで取得した掲載件数が2件以下なら、
+ * 検索結果に出しても答えが薄いためnoindexにする。取得不可時は判定を
+ * 保留し（提供元の一時障害でインデックスを落とさない）、エリアトップは対象外。
+ */
+export const shouldNoindexConditionPage = (
+  condition: Pick<AreaCondition, 'slug'> | null,
+  totalCount: number,
+  unavailable: boolean,
+): boolean => condition !== null && !unavailable && totalCount <= 2;
+
+/** 独自コンテンツ（ガイド）ページ */
+export const guidePaths = ['/guide', '/guide/work-cafe', '/guide/conditions'];
+
+/** sitemap.xml に載せるURL一覧（トップ・ガイド・エリアページ。薄い条件ページは除外） */
 export const sitemapPaths = (): Array<string> => [
   '/',
+  ...guidePaths,
   ...areaPages.flatMap((area) => [
     areaPagePath(area),
-    ...areaConditions.map((condition) => areaPagePath(area, condition)),
+    ...areaConditions
+      .map((condition) => areaPagePath(area, condition))
+      .filter((path) => !thinConditionPagePaths.has(path)),
   ]),
 ];

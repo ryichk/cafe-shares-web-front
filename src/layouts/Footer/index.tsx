@@ -58,6 +58,9 @@ export const Footer: React.FC = () => (
           </a>
         </p>
         <span className='flex gap-4'>
+          <Link href='/guide' className='underline-offset-4 hover:underline'>
+            カフェ選びガイド
+          </Link>
           <Link href='/privacy' className='underline-offset-4 hover:underline'>
             プライバシーポリシー
           </Link>

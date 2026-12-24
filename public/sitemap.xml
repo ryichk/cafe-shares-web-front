@@ -5,6 +5,15 @@
     <loc>https://cafe-shares.com/</loc>
   </url>
   <url>
+    <loc>https://cafe-shares.com/guide</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/guide/work-cafe</loc>
+  </url>
+  <url>
+    <loc>https://cafe-shares.com/guide/conditions</loc>
+  </url>
+  <url>
     <loc>https://cafe-shares.com/area/ebisu</loc>
   </url>
   <url>
@@ -104,13 +113,7 @@
     <loc>https://cafe-shares.com/area/tokyo/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/tokyo/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/tokyo/non-smoking</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/tokyo/pet</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/shinagawa</loc>
@@ -120,9 +123,6 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/shinagawa/work</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/shinagawa/private-room</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/shinagawa/non-smoking</loc>
@@ -146,9 +146,6 @@
     <loc>https://cafe-shares.com/area/ueno/non-smoking</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/ueno/pet</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/asakusa</loc>
   </url>
   <url>
@@ -156,9 +153,6 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/asakusa/work</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/asakusa/private-room</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/asakusa/non-smoking</loc>
@@ -176,9 +170,6 @@
     <loc>https://cafe-shares.com/area/kichijoji/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/kichijoji/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/kichijoji/non-smoking</loc>
   </url>
   <url>
@@ -192,9 +183,6 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/shimokitazawa/work</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/shimokitazawa/private-room</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/shimokitazawa/non-smoking</loc>
@@ -212,9 +200,6 @@
     <loc>https://cafe-shares.com/area/nakameguro/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/nakameguro/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/nakameguro/non-smoking</loc>
   </url>
   <url>
@@ -228,9 +213,6 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/daikanyama/work</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/daikanyama/private-room</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/daikanyama/non-smoking</loc>
@@ -248,9 +230,6 @@
     <loc>https://cafe-shares.com/area/jiyugaoka/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/jiyugaoka/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/jiyugaoka/non-smoking</loc>
   </url>
   <url>
@@ -264,9 +243,6 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/koenji/work</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/koenji/private-room</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/koenji/non-smoking</loc>
@@ -284,9 +260,6 @@
     <loc>https://cafe-shares.com/area/nakano/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/nakano/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/nakano/non-smoking</loc>
   </url>
   <url>
@@ -302,13 +275,7 @@
     <loc>https://cafe-shares.com/area/akihabara/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/akihabara/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/akihabara/non-smoking</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/akihabara/pet</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/roppongi</loc>
@@ -356,13 +323,7 @@
     <loc>https://cafe-shares.com/area/kagurazaka/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/kagurazaka/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/kagurazaka/non-smoking</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/kagurazaka/pet</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/umeda</loc>
@@ -378,9 +339,6 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/umeda/non-smoking</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/umeda/pet</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/namba</loc>
@@ -428,13 +386,7 @@
     <loc>https://cafe-shares.com/area/tennoji/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/tennoji/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/tennoji/non-smoking</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/tennoji/pet</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/kyobashi-osaka</loc>
@@ -446,13 +398,7 @@
     <loc>https://cafe-shares.com/area/kyobashi-osaka/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/kyobashi-osaka/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/kyobashi-osaka/non-smoking</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/kyobashi-osaka/pet</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/horie</loc>
@@ -462,9 +408,6 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/horie/work</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/horie/private-room</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/horie/non-smoking</loc>
@@ -518,9 +461,6 @@
     <loc>https://cafe-shares.com/area/osu/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/osu/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/osu/non-smoking</loc>
   </url>
   <url>
@@ -554,9 +494,6 @@
     <loc>https://cafe-shares.com/area/hakata/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/hakata/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/hakata/non-smoking</loc>
   </url>
   <url>
@@ -572,13 +509,7 @@
     <loc>https://cafe-shares.com/area/daimyo/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/daimyo/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/daimyo/non-smoking</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/daimyo/pet</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/yakuin</loc>
@@ -590,13 +521,7 @@
     <loc>https://cafe-shares.com/area/yakuin/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/yakuin/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/yakuin/non-smoking</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/yakuin/pet</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/kawaramachi</loc>
@@ -608,13 +533,7 @@
     <loc>https://cafe-shares.com/area/kawaramachi/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/kawaramachi/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/kawaramachi/non-smoking</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/kawaramachi/pet</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/karasuma</loc>
@@ -626,13 +545,7 @@
     <loc>https://cafe-shares.com/area/karasuma/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/karasuma/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/karasuma/non-smoking</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/karasuma/pet</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/gion</loc>
@@ -644,13 +557,7 @@
     <loc>https://cafe-shares.com/area/gion/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/gion/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/gion/non-smoking</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/gion/pet</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/arashiyama</loc>
@@ -660,9 +567,6 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/arashiyama/work</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/arashiyama/private-room</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/arashiyama/non-smoking</loc>
@@ -698,13 +602,7 @@
     <loc>https://cafe-shares.com/area/minatomirai/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/minatomirai/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/minatomirai/non-smoking</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/minatomirai/pet</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/yokohama-motomachi</loc>
@@ -714,9 +612,6 @@
   </url>
   <url>
     <loc>https://cafe-shares.com/area/yokohama-motomachi/work</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/yokohama-motomachi/private-room</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/yokohama-motomachi/non-smoking</loc>
@@ -770,9 +665,6 @@
     <loc>https://cafe-shares.com/area/kobe-motomachi/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/kobe-motomachi/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/kobe-motomachi/non-smoking</loc>
   </url>
   <url>
@@ -806,13 +698,7 @@
     <loc>https://cafe-shares.com/area/odori/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/odori/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/odori/non-smoking</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/odori/pet</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/susukino</loc>
@@ -824,13 +710,7 @@
     <loc>https://cafe-shares.com/area/susukino/work</loc>
   </url>
   <url>
-    <loc>https://cafe-shares.com/area/susukino/private-room</loc>
-  </url>
-  <url>
     <loc>https://cafe-shares.com/area/susukino/non-smoking</loc>
-  </url>
-  <url>
-    <loc>https://cafe-shares.com/area/susukino/pet</loc>
   </url>
   <url>
     <loc>https://cafe-shares.com/area/sendai</loc>
