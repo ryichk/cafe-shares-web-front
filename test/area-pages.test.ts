@@ -10,7 +10,9 @@ import {
   getAreaCondition,
   getAreaPage,
   serializeAreaCondition,
+  shouldNoindexConditionPage,
   sitemapPaths,
+  thinConditionPagePaths,
 } from '../src/data/areaPages';
 
 describe('areaPages', () => {
@@ -83,5 +85,24 @@ describe('areaPages', () => {
       (match) => match[1],
     );
     expect(locs).toEqual(sitemapPaths());
+  });
+
+  test('薄い条件ページはsitemapに含まれず、ガイドが含まれる', () => {
+    const paths = sitemapPaths();
+    for (const thin of thinConditionPagePaths) {
+      expect(paths).not.toContain(thin);
+    }
+    expect(paths).toContain('/guide');
+    expect(paths).toContain('/guide/work-cafe');
+    expect(paths).toContain('/guide/conditions');
+  });
+
+  test('掲載2件以下の条件ページだけnoindex判定になる', () => {
+    const pet = getAreaCondition('pet')!;
+    expect(shouldNoindexConditionPage(pet, 0, false)).toBe(true);
+    expect(shouldNoindexConditionPage(pet, 2, false)).toBe(true);
+    expect(shouldNoindexConditionPage(pet, 3, false)).toBe(false);
+    expect(shouldNoindexConditionPage(pet, 0, true)).toBe(false);
+    expect(shouldNoindexConditionPage(null, 0, false)).toBe(false);
   });
 });
