@@ -24,14 +24,20 @@ export const Footer: React.FC = () => (
         <div className='space-y-3 text-sm'>
           <p className='flex items-center gap-2'>
             <span className='inline-block rounded bg-white px-1.5 py-1'>
-              <Image
-                src={hotpepperImg}
-                alt='Powered by ホットペッパーグルメ Webサービス'
-              />
+              {/* リクルートWEBサービス指定のクレジット（公式バナーへのリンク） */}
+              <a href='http://webservice.recruit.co.jp/'>
+                <Image
+                  src={hotpepperImg}
+                  alt='ホットペッパーグルメ Webサービス'
+                  title='ホットペッパーグルメ Webサービス'
+                />
+              </a>
             </span>
           </p>
           <p className='text-xs leading-relaxed text-[#f4f1de]/70'>
             当サイトはアフィリエイト広告を利用しています。
+            <br />
+            店舗画像【画像提供：ホットペッパー グルメ】
             <br />
             店舗情報はデータ提供元の表示に基づきます。
             <br />
@@ -51,9 +57,14 @@ export const Footer: React.FC = () => (
             ryichk
           </a>
         </p>
-        <Link href='/' className='underline-offset-4 hover:underline'>
-          カフェを探す
-        </Link>
+        <span className='flex gap-4'>
+          <Link href='/privacy' className='underline-offset-4 hover:underline'>
+            プライバシーポリシー
+          </Link>
+          <Link href='/' className='underline-offset-4 hover:underline'>
+            カフェを探す
+          </Link>
+        </span>
       </div>
       <nav aria-label='エリア別カフェ一覧' className='mt-6 border-t border-white/15 pt-5'>
         <p className='text-sm font-bold text-[#f4f1de]'>エリアから探す</p>

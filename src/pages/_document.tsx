@@ -38,6 +38,12 @@ export default class MyDocument extends Document {
               />
             </>
           ) : null}
+          {/* Google AdSense: サイト審査・広告配信コード */}
+          <script
+            async
+            src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2883022261007220'
+            crossOrigin='anonymous'
+          />
           {/* バリューコマース LinkSwitch: 提携リンクを自動変換する */}
           <script dangerouslySetInnerHTML={{ __html: 'var vc_pid = "892780810";' }} />
           <script async src='//aml.valuecommerce.com/vcdal.js' />
