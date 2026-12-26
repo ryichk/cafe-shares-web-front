@@ -1,5 +1,6 @@
 import type { CafeSearchParams } from '../lib/cafes/types';
 import { defaultSearchParams } from '../lib/cafes/search-params';
+import { areaGuidePath, getAreaGuide } from './areaGuides';
 
 /**
  * エリア別ページ（/area/<slug> と /area/<slug>/<condition>）の定義。
@@ -593,8 +594,13 @@ export const shouldNoindexConditionPage = (
   unavailable: boolean,
 ): boolean => condition !== null && !unavailable && totalCount <= 2;
 
-/** 独自コンテンツ（ガイド）ページ */
-export const guidePaths = ['/guide', '/guide/work-cafe', '/guide/conditions'];
+/** 独自コンテンツ（ガイド）ページ。エリア別ガイドは解説があるエリア分だけ */
+export const guidePaths = [
+  '/guide',
+  '/guide/work-cafe',
+  '/guide/conditions',
+  ...areaPages.filter((area) => getAreaGuide(area.slug)).map((area) => areaGuidePath(area.slug)),
+];
 
 /** sitemap.xml に載せるURL一覧（トップ・ガイド・エリアページ。薄い条件ページは除外） */
 export const sitemapPaths = (): Array<string> => [

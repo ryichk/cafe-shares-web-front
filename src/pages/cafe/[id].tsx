@@ -9,6 +9,7 @@ import { FavoriteButton } from '../../components/FavoriteButton';
 import { ShareButtons } from '../../components/ShareButtons';
 import { ArrowLeftIcon, LocationIcon } from '../../icons';
 import { getCafeById } from '../../lib/cafes';
+import { cafeDetailDescription, cafeDetailTitle } from '../../lib/cafe-meta';
 import type { Cafe } from '../../lib/cafes/types';
 import * as gtag from '../../lib/gtag';
 import { Header, Footer } from '../../layouts';
@@ -36,16 +37,18 @@ const CafePage: NextPage<{ cafe: Cafe | null }> = ({ cafe }) => {
   }
 
   const canonical = `https://cafe-shares.com/cafe/${cafe.id}`;
+  const pageTitle = cafeDetailTitle(cafe);
+  const pageDescription = cafeDetailDescription(cafe);
   const outbound = () => gtag.outboundClick(cafe.externalUrl, cafe.name);
   return (
     <>
       <Head>
-        <title key='title'>{`${cafe.name} | Cafe Shares`}</title>
-        <meta key='description' name='description' content={cafe.catchCopy} />
+        <title key='title'>{pageTitle}</title>
+        <meta key='description' name='description' content={pageDescription} />
         <link key='canonical' rel='canonical' href={canonical} />
         <meta key='og:type' property='og:type' content='website' />
-        <meta key='og:title' property='og:title' content={cafe.name} />
-        <meta key='og:description' property='og:description' content={cafe.catchCopy} />
+        <meta key='og:title' property='og:title' content={pageTitle} />
+        <meta key='og:description' property='og:description' content={pageDescription} />
         <meta key='og:url' property='og:url' content={canonical} />
         <meta key='og:image' property='og:image' content={cafe.imageUrl} />
       </Head>

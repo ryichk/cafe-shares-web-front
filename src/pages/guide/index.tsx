@@ -2,6 +2,8 @@ import type { NextPage } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
 
+import { areaGuidePath, getAreaGuide } from '../../data/areaGuides';
+import { areaPages } from '../../data/areaPages';
 import { Header, Footer } from '../../layouts';
 
 /**
@@ -48,6 +50,26 @@ const GuideIndexPage: NextPage = () => (
           </p>
         </section>
       </div>
+      <section className='mt-8 rounded-2xl border border-line bg-surface p-5'>
+        <h2 className='text-lg font-bold text-ink'>エリア別ガイド</h2>
+        <p className='mt-2 text-sm leading-relaxed text-ink'>
+          エリアごとに、街の特徴・混雑しやすい時間帯・条件の選び方をまとめました。作業場所を探すエリアから読んでみてください。
+        </p>
+        <ul className='mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm'>
+          {areaPages
+            .filter((area) => getAreaGuide(area.slug))
+            .map((area) => (
+              <li key={area.slug}>
+                <Link
+                  href={areaGuidePath(area.slug)}
+                  className='font-medium text-brand-strong underline-offset-4 hover:underline'
+                >
+                  {area.name}
+                </Link>
+              </li>
+            ))}
+        </ul>
+      </section>
       <p className='mt-8 text-sm leading-relaxed text-ink'>
         まずは<Link href='/' className='font-medium text-brand-strong underline-offset-4 hover:underline'>トップページ</Link>
         やエリアページから、目的に合う条件で探してみてください。
