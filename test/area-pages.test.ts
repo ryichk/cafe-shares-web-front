@@ -14,6 +14,7 @@ import {
   sitemapPaths,
   thinConditionPagePaths,
 } from '../src/data/areaPages';
+import { areaGuidePath, areaGuides, getAreaGuide } from '../src/data/areaGuides';
 
 describe('areaPages', () => {
   test('slugが重複していない', () => {
@@ -95,6 +96,24 @@ describe('areaPages', () => {
     expect(paths).toContain('/guide');
     expect(paths).toContain('/guide/work-cafe');
     expect(paths).toContain('/guide/conditions');
+    for (const area of areaPages) {
+      expect(paths).toContain(areaGuidePath(area.slug));
+    }
+  });
+
+  test('全エリアに固有のガイド解説がある', () => {
+    expect(Object.keys(areaGuides)).toHaveLength(areaPages.length);
+    const scenes = new Set<string>();
+    for (const area of areaPages) {
+      const guide = getAreaGuide(area.slug);
+      expect(guide).toBeDefined();
+      expect(guide!.scene.length).toBeGreaterThan(50);
+      expect(guide!.timing.length).toBeGreaterThan(30);
+      expect(guide!.choose.length).toBeGreaterThan(30);
+      scenes.add(guide!.scene);
+    }
+    // 地名置換だけの量産になっていないこと
+    expect(scenes.size).toBe(areaPages.length);
   });
 
   test('掲載2件以下の条件ページだけnoindex判定になる', () => {

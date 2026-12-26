@@ -11,6 +11,7 @@ import {
   type AreaPage,
   type SerializableAreaCondition,
 } from '../data/areaPages';
+import { areaGuidePath, getAreaGuide } from '../data/areaGuides';
 import type { CafeSearchParams, CafeSearchResult } from '../lib/cafes/types';
 import { serializeSearchParams } from '../lib/cafes/search-params';
 import { Header, Footer, SearchResultContainer } from '../layouts';
@@ -150,6 +151,16 @@ export const AreaPageView: React.FC<AreaPageViewProps> = ({
         <section aria-label='カフェ選びガイド' className='mx-auto max-w-6xl px-4 pb-2 pt-2'>
           <h2 className='text-lg font-bold text-ink'>カフェ選びガイド</h2>
           <ul className='mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm'>
+            {getAreaGuide(area.slug) ? (
+              <li>
+                <Link
+                  href={areaGuidePath(area.slug)}
+                  className='font-medium text-brand-strong underline-offset-4 hover:underline'
+                >
+                  {area.name}で作業向きカフェの選び方
+                </Link>
+              </li>
+            ) : null}
             <li>
               <Link
                 href='/guide/work-cafe'
